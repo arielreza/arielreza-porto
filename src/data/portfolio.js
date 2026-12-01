@@ -208,6 +208,10 @@ export const EXPERIENCES = [
 ]
 
 export const FEATURED_PROJECT = {
+  id: 'popuppos',
+  code: 'PROJECT 01',
+  featured: true,
+  highlighted: true,
   badge: 'FEATURED BUILD',
   subtitle: '3-PARTY SETTLEMENT POS',
   title: 'PopUpPOS — Multi-Tenant Market POS',
@@ -227,6 +231,7 @@ export const PROJECTS = [
   {
     id: 'locatide-festival',
     code: 'PROJECT 02',
+    highlighted: true,
     period: 'Aug 2026 – Present',
     eyebrow: 'FULL-STACK & QA • EVENT TICKETING • THE NET-WERK',
     roleBadge: 'FULL-STACK + QA',
@@ -237,8 +242,20 @@ export const PROJECTS = [
     tags: ['Vue.js', 'Laravel', 'REST API', 'QA & UAT'],
   },
   {
-    id: 'bale-banjar',
+    id: 'senandika',
     code: 'PROJECT 03',
+    highlighted: true,
+    period: 'Apr – Jun 2026',
+    title: 'Senandika — Student Mental Health Priority System',
+    repoUrl: 'https://github.com/Hadhuuu/Senandika',
+    description:
+      'A mental health screening web app designed around student privacy. I implemented a Certainty Factor reasoning engine paired with PHQ-9 and GAD-7 clinical standards, secure SSO login, and clear consent flows.',
+    tags: ['Laravel', 'Tailwind CSS', 'Certainty Factor'],
+  },
+  {
+    id: 'bale-banjar',
+    code: 'PROJECT 04',
+    highlighted: true,
     period: 'Aug 2026 – Present',
     eyebrow: 'FULL-STACK & QA • CIVIC & PAYMENT SYSTEM • THE NET-WERK',
     roleBadge: 'FULL-STACK + QA',
@@ -250,7 +267,8 @@ export const PROJECTS = [
   },
   {
     id: 'kartidaya-se',
-    code: 'PROJECT 04',
+    code: 'PROJECT 05',
+    highlighted: false,
     period: 'Aug 2026 – Present',
     eyebrow: 'FULL-STACK & QA • TRAINING & REPORTING SYSTEM • THE NET-WERK',
     roleBadge: 'FULL-STACK + QA',
@@ -262,7 +280,8 @@ export const PROJECTS = [
   },
   {
     id: 'gudang-vaksin',
-    code: 'PROJECT 05',
+    code: 'PROJECT 06',
+    highlighted: false,
     period: 'Aug 2026 – Present',
     eyebrow: 'FULL-STACK & QA • VACCINE E-COMMERCE & REDEEM • THE NET-WERK',
     roleBadge: 'FULL-STACK + QA',
@@ -273,18 +292,21 @@ export const PROJECTS = [
     tags: ['Vue.js', 'Laravel', 'REST API', 'QA Testing'],
   },
   {
-    id: 'senandika',
-    code: 'PROJECT 06',
-    period: 'Apr – Jun 2026',
-    title: 'Senandika — Student Mental Health Priority System',
-    repoUrl: 'https://github.com/Hadhuuu/Senandika',
+    id: 'akasia-kredit',
+    code: 'PROJECT 07',
+    highlighted: false,
+    period: 'Aug 2026 – Present',
+    eyebrow: 'QA TESTER & MANUAL BOOK • MOBILE AO & CMS • THE NET-WERK',
+    roleBadge: 'QA & MANUAL BOOK',
+    title: 'Akasia Kredit',
     description:
-      'A mental health screening web app designed around student privacy. I implemented a Certainty Factor reasoning engine paired with PHQ-9 and GAD-7 clinical standards, secure SSO login, and clear consent flows.',
-    tags: ['Laravel', 'Tailwind CSS', 'Certainty Factor'],
+      'Executed QA testing across core workflows on the Account Officer (AO) mobile application and CMS dashboard, documented test findings, and authored user manual book guides.',
+    tags: ['QA Testing', 'Mobile AO App', 'CMS Dashboard', 'Manual Book'],
   },
   {
     id: 'sie-acara',
-    code: 'PROJECT 07',
+    code: 'PROJECT 08',
+    highlighted: false,
     period: 'Oct – Dec 2025',
     title: 'SIE.ACARA — Event Attendance System',
     repoUrl: 'https://github.com/arielreza/absensi_acara',
@@ -294,7 +316,8 @@ export const PROJECTS = [
   },
   {
     id: 'toeicly',
-    code: 'PROJECT 08',
+    code: 'PROJECT 09',
+    highlighted: false,
     period: 'May – Jun 2025',
     title: 'TOEICLY — TOEIC Registration System',
     repoUrl: 'https://github.com/SuryaRf/TOEICLY',
@@ -304,7 +327,8 @@ export const PROJECTS = [
   },
   {
     id: 'prestify',
-    code: 'PROJECT 09',
+    code: 'PROJECT 10',
+    highlighted: false,
     period: 'Nov – Dec 2024',
     title: 'PRESTIFY — Student Achievement Recording System',
     repoUrl: 'https://github.com/Lavina-23/Prestify',
@@ -314,7 +338,8 @@ export const PROJECTS = [
   },
   {
     id: 'agrispace',
-    code: 'PROJECT 10',
+    code: 'PROJECT 11',
+    highlighted: false,
     period: 'May – Jun 2024',
     title: 'AgriSpace — Vertical Farming Application',
     description:

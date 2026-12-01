@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, reactive } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { scrollToSection } from '@/composables/useLenis'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { useTheme } from '@/composables/useTheme'
 import { FEATURED_PROJECT, PROJECTS } from '@/data/portfolio'
@@ -7,6 +8,12 @@ import SwissImage from './SwissImage.vue'
 
 const { prefersReducedMotion } = useReducedMotion()
 const { isDark } = useTheme()
+
+const showAll = ref(false)
+const highlightedProjects = PROJECTS.filter((project) => project.highlighted)
+const visibleProjects = computed(() => (showAll.value ? PROJECTS : highlightedProjects))
+const totalProjectsCount = 1 + PROJECTS.length
+const highlightedProjectsCount = 1 + highlightedProjects.length
 
 const PROJECT_LINK_PILL_CLASS =
   'inline-flex items-center gap-1.5 rounded-full border border-ink dark:border-white/15 bg-paper dark:bg-[#18181C] px-3 py-1 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]'
@@ -28,11 +35,28 @@ function ensureCardState(key) {
   return cardEffects[key]
 }
 
-function cardSpanClass(index) {
-  const remainder = PROJECTS.length % 3
-  const twoUpCount = remainder === 0 ? 6 : remainder * 2
+function toggleShowAll() {
+  const next = !showAll.value
+  showAll.value = next
+  if (!next) {
+    scrollToSection('#projects')
+  }
+}
+
+function formatTwoDigit(value) {
+  return String(value).padStart(2, '0')
+}
+
+function formatProjectCode(index) {
+  return `PROJECT ${formatTwoDigit(index + 2)}`
+}
+
+function cardSpanClass(index, total) {
+  const remainder = total % 3
+  const twoUpCount =
+    remainder === 0 ? 0 : remainder === 1 ? Math.min(total, 4) : Math.min(total, 2)
   const isTwoUp = index < twoUpCount
-  const isLastOddMd = PROJECTS.length % 2 === 1 && index === PROJECTS.length - 1
+  const isLastOddMd = total % 2 === 1 && index === total - 1
   return [
     isTwoUp ? 'lg:col-span-3' : 'lg:col-span-2',
     isLastOddMd ? 'md:col-span-2' : '',
@@ -119,18 +143,27 @@ onBeforeUnmount(() => {
   <section id="projects" class="px-4 sm:px-6 scroll-mt-6">
     <div class="max-w-6xl mx-auto flex flex-col gap-8">
       <div class="flex flex-col gap-2">
-        <div v-reveal class="flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-primary uppercase">
-            02 // SELECTED PROJECTS
+        <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-primary uppercase">
+              02 // SELECTED PROJECTS
+            </span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-ink">
+              Systems built to solve real operational problems.
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-muted tabular-nums uppercase">
+            {{
+              showAll
+                ? `ALL ${totalProjectsCount} PROJECTS`
+                : `${formatTwoDigit(highlightedProjectsCount)} HIGHLIGHTED • ${totalProjectsCount} TOTAL`
+            }}
           </span>
-          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-ink">
-            Systems built to solve real operational problems.
-          </h2>
         </div>
         <span v-reveal="100" class="reveal-line block h-px w-full bg-ink mt-3" aria-hidden="true" />
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch">
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch">
         <!-- Featured Wide Card (Jet Black #0D0D0D Dark Contrast Card): PopUpPOS -->
         <div v-reveal="90" class="md:col-span-2 lg:col-span-6">
           <article
@@ -148,6 +181,9 @@ onBeforeUnmount(() => {
 
             <div class="relative z-10 lg:col-span-7 flex flex-col gap-5">
               <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-mono-sm text-vermilion tabular-nums">
+                  {{ FEATURED_PROJECT.code }}
+                </span>
                 <span class="rounded-full bg-primary px-3 py-1 font-mono text-mono-sm text-on-primary">
                   {{ FEATURED_PROJECT.badge }}
                 </span>
@@ -209,12 +245,12 @@ onBeforeUnmount(() => {
           </article>
         </div>
 
-        <!-- Project Cards (2-up client/featured rows + 3-up bottom row on desktop) -->
+        <!-- Highlighted / Expanded Project Cards -->
         <div
-          v-for="(project, index) in PROJECTS"
+          v-for="(project, index) in visibleProjects"
           :key="project.id"
-          v-reveal="120 + index * 95"
-          :class="cardSpanClass(index)"
+          v-reveal="120 + Math.min(index, 5) * 75"
+          :class="cardSpanClass(index, visibleProjects.length)"
         >
           <article
             :style="cardTransformStyle(project.id)"
@@ -231,7 +267,9 @@ onBeforeUnmount(() => {
 
             <div class="relative z-10 flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-mono-sm text-primary">{{ project.code }}</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">
+                  {{ formatProjectCode(index) }}
+                </span>
                 <span class="font-mono text-mono-sm text-muted tabular-nums">{{ project.period }}</span>
               </div>
               <p
@@ -319,6 +357,30 @@ onBeforeUnmount(() => {
             </div>
           </article>
         </div>
+      </div>
+
+      <!-- See All / Show Highlighted Toggle Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <span class="font-mono text-mono-sm text-muted tabular-nums uppercase">
+          SHOWING {{ formatTwoDigit(showAll ? totalProjectsCount : highlightedProjectsCount) }} OF {{ totalProjectsCount }} PROJECTS
+        </span>
+
+        <button
+          type="button"
+          :aria-expanded="showAll"
+          aria-controls="projects-grid"
+          class="inline-flex items-center gap-2 rounded-full border border-ink dark:border-white/15 bg-card dark:bg-[#18181C] px-6 py-2.5 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]"
+          @click="toggleShowAll"
+        >
+          <span>{{ showAll ? 'Show Highlighted' : `See All (${totalProjectsCount})` }}</span>
+          <span
+            class="material-symbols-outlined text-[16px] leading-none transition-transform duration-state-change"
+            :class="{ 'rotate-180': showAll }"
+            aria-hidden="true"
+          >
+            expand_more
+          </span>
+        </button>
       </div>
     </div>
   </section>
