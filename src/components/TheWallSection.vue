@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
               03 // THE B-SIDE — ROTATION, SPORTS &amp; COMMITS
             </span>
             <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-jet mt-2">
-              Heavy rotation, matchdays &amp; commit history.
+              A museum of me. Late nights, vinyl &amp; small obsessions.
             </h2>
           </div>
           <span class="font-mono text-mono-sm text-jet-muted">PHYSICAL &amp; DIGITAL PINS</span>
