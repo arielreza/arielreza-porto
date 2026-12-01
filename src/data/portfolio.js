@@ -225,8 +225,56 @@ export const FEATURED_PROJECT = {
 
 export const PROJECTS = [
   {
-    id: 'senandika',
+    id: 'locatide-festival',
     code: 'PROJECT 02',
+    period: 'Aug 2026 – Present',
+    eyebrow: 'FULL-STACK & QA • EVENT TICKETING • THE NET-WERK',
+    roleBadge: 'FULL-STACK + QA',
+    title: 'Locatide Festival',
+    liveUrl: 'https://locatidefestival.com/',
+    description:
+      'Built end-to-end frontend and backend features for the Locatide Festival ticketing and event platform, including ticket selection/checkout flows, API integration, and QA/UAT testing.',
+    tags: ['Vue.js', 'Laravel', 'REST API', 'QA & UAT'],
+  },
+  {
+    id: 'bale-banjar',
+    code: 'PROJECT 03',
+    period: 'Aug 2026 – Present',
+    eyebrow: 'FULL-STACK & QA • CIVIC & PAYMENT SYSTEM • THE NET-WERK',
+    roleBadge: 'FULL-STACK + QA',
+    title: 'Bale Banjar',
+    liveUrl: 'https://balebanjar.com/landing',
+    description:
+      'Developed full-stack frontend and backend modules for a community and village administration platform featuring digital payment flows (OttoPay QRIS & Virtual Account) and QA verification.',
+    tags: ['Vue.js', 'Laravel', 'OttoPay QRIS/VA', 'QA & UAT'],
+  },
+  {
+    id: 'kartidaya-se',
+    code: 'PROJECT 04',
+    period: 'Aug 2026 – Present',
+    eyebrow: 'FULL-STACK & QA • WEB PLATFORM • THE NET-WERK',
+    roleBadge: 'FULL-STACK + QA',
+    title: 'Kartidaya SE',
+    liveUrl: 'https://se.kartidaya.org/',
+    description:
+      'Engineered and refactored frontend interfaces and backend endpoints for Kartidaya SE, backed by functional testing and QA checks across core workflows prior to release.',
+    tags: ['Vue.js', 'Laravel', 'REST API', 'QA Testing'],
+  },
+  {
+    id: 'gudang-vaksin',
+    code: 'PROJECT 05',
+    period: 'Aug 2026 – Present',
+    eyebrow: 'FULL-STACK & QA • INVENTORY SYSTEM • THE NET-WERK',
+    roleBadge: 'FULL-STACK + QA',
+    title: 'Gudang Vaksin',
+    liveUrl: 'https://gudangvaksin.the-netwerk.com/',
+    description:
+      'Built frontend and backend features for the Gudang Vaksin web application to track vaccine stock/records reliably, complete with data validation and end-to-end QA testing.',
+    tags: ['Vue.js', 'Laravel', 'Database / SQL', 'QA Testing'],
+  },
+  {
+    id: 'senandika',
+    code: 'PROJECT 06',
     period: 'Apr – Jun 2026',
     title: 'Senandika — Student Mental Health Priority System',
     repoUrl: 'https://github.com/Hadhuuu/Senandika',
@@ -236,7 +284,7 @@ export const PROJECTS = [
   },
   {
     id: 'sie-acara',
-    code: 'PROJECT 03',
+    code: 'PROJECT 07',
     period: 'Oct – Dec 2025',
     title: 'SIE.ACARA — Event Attendance System',
     repoUrl: 'https://github.com/arielreza/absensi_acara',
@@ -246,7 +294,7 @@ export const PROJECTS = [
   },
   {
     id: 'toeicly',
-    code: 'PROJECT 04',
+    code: 'PROJECT 08',
     period: 'May – Jun 2025',
     title: 'TOEICLY — TOEIC Registration System',
     repoUrl: 'https://github.com/SuryaRf/TOEICLY',
@@ -256,7 +304,7 @@ export const PROJECTS = [
   },
   {
     id: 'prestify',
-    code: 'PROJECT 05',
+    code: 'PROJECT 09',
     period: 'Nov – Dec 2024',
     title: 'PRESTIFY — Student Achievement Recording System',
     repoUrl: 'https://github.com/Lavina-23/Prestify',
@@ -266,7 +314,7 @@ export const PROJECTS = [
   },
   {
     id: 'agrispace',
-    code: 'PROJECT 06',
+    code: 'PROJECT 10',
     period: 'May – Jun 2024',
     title: 'AgriSpace — Vertical Farming Application',
     description:
