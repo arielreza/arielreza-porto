@@ -360,6 +360,7 @@ export const SKILL_CATEGORIES = [
       { id: 'php', name: 'PHP', brandColor: '#777BB4', glowColor: 'rgba(119, 123, 180, 0.28)' },
       { id: 'supabase', name: 'Supabase', brandColor: '#3ECF8E', glowColor: 'rgba(62, 207, 142, 0.28)' },
       { id: 'postgresql', name: 'PostgreSQL', brandColor: '#4169E1', glowColor: 'rgba(65, 105, 225, 0.28)' },
+      { id: 'mysql', name: 'MySQL', icon: 'mysql', brandColor: '#4479A1', glowColor: 'rgba(68, 121, 161, 0.28)' },
       { id: 'sql-tsql', name: 'SQL / T-SQL', brandColor: '#CC2927', glowColor: 'rgba(204, 41, 39, 0.26)' },
       { id: 'python', name: 'Python', brandColor: '#3776AB', glowColor: 'rgba(55, 118, 171, 0.28)' },
       { id: 'spark', name: 'Apache Spark', brandColor: '#E25A1C', glowColor: 'rgba(226, 90, 28, 0.28)' },

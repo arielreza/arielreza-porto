@@ -95,6 +95,22 @@ defineProps({
     <path d="M12 11.2v5.4" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
   </svg>
 
+  <!-- MySQL -->
+  <svg v-else-if="id === 'mysql'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
+    <path
+      d="M2.2 14.2c1-1.2 2-2.4 3-3.6.6-2.2 2.4-3.8 5-4.4L11.6 3.6l1 2.4c3.8.2 6.6 2.6 7 7l2.4.8c-1.4 1-2.2 1.4-3 1.4.4 1 .8 2.2 1.4 3.4-1.8-.8-2.8-2.2-3.2-3.8-1-4-3.6-5.4-6.8-5-2.2.4-3.6 1.8-5 3.8-1 .9-2.2 1-3.2.6z"
+      fill="#4479A1"
+    />
+    <path
+      d="M5 19.1c4.5-1.5 9.2-1.5 13.7 0"
+      fill="none"
+      stroke="#00758F"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <circle cx="6.2" cy="10.8" r="0.85" fill="#FFFFFF" />
+  </svg>
+
   <!-- SQL / T-SQL -->
   <svg v-else-if="id === 'sql-tsql'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
     <ellipse cx="12" cy="6" rx="7.5" ry="2.8" fill="#CC2927" />
