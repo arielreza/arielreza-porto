@@ -1,0 +1,406 @@
+@import 'lenis/dist/lenis.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-paper: #F5F3EE;
+  --bg-paper-rgb: 245 243 238;
+  --bg-card: #FFFFFF;
+  --bg-card-rgb: 255 255 255;
+  --bg-card-subtle: #EAE7DF;
+  --bg-card-subtle-rgb: 234 231 223;
+  --text-ink: #0D0D0D;
+  --text-ink-rgb: 13 13 13;
+  --text-muted: #4A4740;
+  --text-muted-rgb: 74 71 64;
+  --border-hairline: rgba(13, 13, 13, 0.14);
+  --border-stone-rgb: 214 211 203;
+  --grid-line: rgba(13, 13, 13, 0.055);
+  --accent-vermilion: #E63900;
+  --vermilion-soft: #FFE8DF;
+  --on-vermilion-soft: #7C2D12;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-paper: #09090B;
+  --bg-paper-rgb: 9 9 11;
+  --bg-card: #131316;
+  --bg-card-rgb: 19 19 22;
+  --bg-card-subtle: #1B1B20;
+  --bg-card-subtle-rgb: 27 27 32;
+  --text-ink: #F5F3EE;
+  --text-ink-rgb: 245 243 238;
+  --text-muted: #C4C0B6;
+  --text-muted-rgb: 196 192 182;
+  --border-hairline: rgba(255, 255, 255, 0.14);
+  --border-stone-rgb: 48 48 58;
+  --grid-line: rgba(245, 243, 238, 0.045);
+  --accent-vermilion: #E63900;
+  --vermilion-soft: rgba(230, 57, 0, 0.22);
+  --on-vermilion-soft: #FFA080;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  header,
+  article,
+  footer {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+}
+
+:where(html.dark) .border-ink {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:where(html.dark) .reveal-line.bg-ink {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Dark-mode text safety net ────────────────────────────────────────────
+   These overrides ensure that static Tailwind color tokens (text-jet,
+   text-jet-muted, text-black) used on LIGHT surfaces (bg-card / bg-paper)
+   that flip to dark card backgrounds in html.dark are still legible.
+   They must NOT affect elements deliberately placed on always-dark jet cards
+   (bg-jet, bg-jet-elevated) — those already use text-on-jet / text-jet-muted
+   intentionally for their dark aesthetic.
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Semantic heading colour: headings that use text-ink via CSS var already
+   flip automatically, but explicit heading resets catch edge-cases. */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
+  color: rgb(var(--text-ink-rgb));
+}
+
+/* Guarantee primary Swiss accent text stays high-contrast (WCAG AA >= 5.5:1)
+   against #09090B / #131316 / #18181C dark surfaces while preserving
+   #C83200 fill contrast behind white button text (.bg-primary). */
+html.dark .text-primary,
+html.dark .hover\:text-primary:hover,
+html.dark .group:hover .group-hover\:text-primary {
+  color: #FF6333;
+}
+
+html.dark .text-vermilion,
+html.dark .hover\:text-vermilion:hover,
+html.dark .group:hover .group-hover\:text-vermilion {
+  color: #FF5A26;
+}
+
+/* Safety net if any static dark text utility ever lands on dark card surfaces */
+html.dark .text-black:not(.bg-vermilion):not(.bg-vermilion *):not(.bg-white):not(.bg-white *),
+html.dark .text-jet:not(.bg-vermilion):not(.bg-vermilion *):not(.bg-white):not(.bg-white *) {
+  color: #F5F3EE;
+}
+
+/* Ensure inline-text on flipped (white->dark) card surfaces is visible.
+   Scoped to bg-card / bg-paper contexts via descendant-safe approach:
+   any element that carries text-jet-muted but lives inside a card that is
+   no longer bg-jet will read as the semantic muted colour (#C4C0B6). */
+html.dark .text-jet-muted:not(.bg-jet *):not(.bg-jet-elevated *) {
+  color: rgb(var(--text-muted-rgb));
+}
+
+/* stat count / label fallback — text-jet-muted used directly on stat cells */
+html.dark [class*='bg-[#131316]'] .text-jet-muted,
+html.dark [class*='bg-[#18181C]'] .text-jet-muted,
+html.dark [class*='bg-[#1B1B20]'] .text-jet-muted,
+html.dark [class*='bg-[#19191E]'] .text-jet-muted {
+  color: rgb(var(--text-muted-rgb));
+}
+
+/* ─── CredentialsSection .skill-pill Light & Dark Mode adaptation ───────── */
+.skill-pill {
+  background-color: #F5F3EE;
+  border-color: rgb(var(--border-stone-rgb));
+  color: #0D0D0D;
+}
+
+.skill-pill:hover {
+  border-color: var(--brand-color, #0D0D0D);
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 18px -12px rgba(13, 13, 13, 0.28);
+}
+
+html.dark .skill-pill {
+  background-color: #18181C;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F5F3EE;
+}
+
+html.dark .skill-pill .skill-pill-label {
+  color: #F5F3EE;
+}
+
+html.dark .skill-pill:hover {
+  border-color: var(--brand-color-dark, var(--brand-color, #F5F3EE));
+  background-color: #23232A;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.75);
+}
+
+html.dark .skill-pill:hover .skill-icon-wrap {
+  filter: drop-shadow(
+    0 0 7px var(--brand-glow-dark, var(--brand-glow, rgba(245, 243, 238, 0.24)))
+  );
+}
+
+/* ─── FooterSection .social-tile Light & Dark Mode adaptation ───────────── */
+.social-tile {
+  background-color: #F5F3EE;
+  color: #0D0D0D;
+}
+
+.social-tile .social-tile-icon,
+.social-tile .social-tile-title {
+  color: #0D0D0D;
+}
+
+.social-tile .social-tile-arrow,
+.social-tile .social-tile-handle {
+  color: #4A4740;
+}
+
+html.dark .social-tile {
+  background-color: #18181C;
+  color: #F5F3EE;
+}
+
+html.dark .social-tile .social-tile-icon,
+html.dark .social-tile .social-tile-title {
+  color: #F5F3EE;
+}
+
+html.dark .social-tile .social-tile-arrow,
+html.dark .social-tile .social-tile-handle {
+  color: #C4C0B6;
+}
+
+.social-tile:hover .social-tile-icon,
+.social-tile:hover .social-tile-title,
+.social-tile:hover .social-tile-arrow,
+.social-tile:hover .social-tile-handle,
+html.dark .social-tile:hover .social-tile-icon,
+html.dark .social-tile:hover .social-tile-title,
+html.dark .social-tile:hover .social-tile-arrow,
+html.dark .social-tile:hover .social-tile-handle {
+  color: #FFFFFF;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.swiss-grid-bg {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html.dark .swiss-grid-bg {
+  background-color: #09090B;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(64% 560px at 88% 4%, rgba(230, 57, 0, 0.12) 0%, rgba(230, 57, 0, 0.03) 42%, transparent 74%),
+    radial-gradient(60% 620px at 10% 22%, rgba(30, 41, 59, 0.18) 0%, rgba(30, 41, 59, 0.06) 44%, transparent 74%);
+  background-size:
+    48px 48px,
+    48px 48px,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    repeat,
+    repeat,
+    no-repeat,
+    no-repeat;
+}
+
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes swissFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vinyl-spin {
+  animation: spinVinyl 4s linear infinite;
+}
+
+.vinyl-paused .vinyl-spin {
+  animation-play-state: paused;
+}
+
+.vinyl-crate:hover .crate-disc,
+.vinyl-crate.is-playing .crate-disc {
+  animation: spinVinyl 4s linear infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 0.78s ease-in-out infinite;
+}
+
+.eq-paused .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.25);
+}
+
+/* Staggered mount entrance */
+.swiss-stagger {
+  opacity: 0;
+  animation: swissFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 75ms);
+}
+
+/* Smooth CSS grid accordion transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Continuous scroll-scrubbed reveal (--p driven 0..1) */
+.reveal-item {
+  opacity: calc(0.12 + 0.88 * var(--p, 1));
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 38px), 0)
+    scale(calc(0.965 + 0.035 * var(--p, 1)));
+  will-change: opacity, transform;
+}
+
+/* Continuous scroll-scrubbed horizontal section line-draw */
+.reveal-line {
+  transform: scaleX(var(--p, 1));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Tactile Swiss card hover lift */
+.swiss-card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.swiss-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -14px rgba(13, 13, 13, 0.25);
+}
+
+html.dark .swiss-card-lift {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+html.dark .swiss-card-lift:hover {
+  border-color: rgba(230, 57, 0, 0.6);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 16px 34px -14px rgba(0, 0, 0, 0.72);
+}
+
+html.dark .project-tilt-card:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 16px 34px -14px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .crate-disc,
+  .eq-bar,
+  .swiss-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-item,
+  .reveal-line {
+    --p: 1;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  body,
+  header,
+  article,
+  footer,
+  .accordion-panel,
+  .swiss-card-lift {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
