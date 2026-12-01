@@ -43,6 +43,14 @@ function toggleShowAll() {
   }
 }
 
+function onBeforeLeave(el) {
+  if (prefersReducedMotion.value) return
+  el.style.left = `${el.offsetLeft}px`
+  el.style.top = `${el.offsetTop}px`
+  el.style.width = `${el.offsetWidth}px`
+  el.style.height = `${el.offsetHeight}px`
+}
+
 function formatTwoDigit(value) {
   return String(value).padStart(2, '0')
 }
@@ -245,118 +253,128 @@ onBeforeUnmount(() => {
           </article>
         </div>
 
-        <!-- Highlighted / Expanded Project Cards -->
-        <div
-          v-for="(project, index) in visibleProjects"
-          :key="project.id"
-          v-reveal="120 + Math.min(index, 5) * 75"
-          :class="cardSpanClass(index, visibleProjects.length)"
+        <!-- Highlighted / Expanded Project Cards with Smooth Staggered TransitionGroup -->
+        <TransitionGroup
+          v-reveal="140"
+          tag="div"
+          name="project-grid"
+          class="md:col-span-2 lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch relative"
+          @before-leave="onBeforeLeave"
         >
-          <article
-            :style="cardTransformStyle(project.id)"
-            class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-6 flex flex-col justify-between gap-5 hover:border-primary dark:hover:border-vermilion/60"
-            @pointermove="onCardPointerMove(project.id, $event)"
-            @pointerleave="onCardPointerLeave(project.id)"
+          <div
+            v-for="(project, index) in visibleProjects"
+            :key="project.id"
+            :style="{
+              '--stagger-index': Math.max(0, Math.min(index - highlightedProjects.length, 6)),
+            }"
+            :class="['project-grid-item', ...cardSpanClass(index, visibleProjects.length)]"
           >
-            <!-- Cursor-Tracking Radial Spotlight -->
-            <div
-              class="pointer-events-none absolute inset-0 transition-opacity duration-state-change"
-              :style="spotlightStyle(project.id, isDark)"
-              aria-hidden="true"
-            />
+            <article
+              :style="cardTransformStyle(project.id)"
+              class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-6 flex flex-col justify-between gap-5 hover:border-primary dark:hover:border-vermilion/60"
+              @pointermove="onCardPointerMove(project.id, $event)"
+              @pointerleave="onCardPointerLeave(project.id)"
+            >
+              <!-- Cursor-Tracking Radial Spotlight -->
+              <div
+                class="pointer-events-none absolute inset-0 transition-opacity duration-state-change"
+                :style="spotlightStyle(project.id, isDark)"
+                aria-hidden="true"
+              />
 
-            <div class="relative z-10 flex flex-col gap-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-mono-sm text-primary tabular-nums">
-                  {{ formatProjectCode(index) }}
-                </span>
-                <span class="font-mono text-mono-sm text-muted tabular-nums">{{ project.period }}</span>
-              </div>
-              <p
-                v-if="project.eyebrow"
-                class="font-mono text-[11px] leading-4 text-[#4A4740] dark:text-[#C4C0B6] uppercase tracking-wide"
-              >
-                {{ project.eyebrow }}
-              </p>
-              <h3 class="font-display text-title-lg text-ink text-balance">
-                {{ project.title }}
-              </h3>
-              <p class="font-body text-body-md text-muted text-pretty">
-                {{ project.description }}
-              </p>
-            </div>
-
-            <div class="relative z-10 flex flex-col gap-3 pt-3 border-t border-border-stone dark:border-white/10">
-              <div class="flex flex-wrap gap-2">
-                <span
-                  v-for="tag in project.tags"
-                  :key="tag"
-                  class="rounded-sm bg-[#EAE7DF] dark:bg-[#18181C] px-2.5 py-1 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] dark:border dark:border-white/15"
+              <div class="relative z-10 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">
+                    {{ formatProjectCode(index) }}
+                  </span>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums">{{ project.period }}</span>
+                </div>
+                <p
+                  v-if="project.eyebrow"
+                  class="font-mono text-[11px] leading-4 text-[#4A4740] dark:text-[#C4C0B6] uppercase tracking-wide"
                 >
-                  {{ tag }}
-                </span>
+                  {{ project.eyebrow }}
+                </p>
+                <h3 class="font-display text-title-lg text-ink text-balance">
+                  {{ project.title }}
+                </h3>
+                <p class="font-body text-body-md text-muted text-pretty">
+                  {{ project.description }}
+                </p>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <a
-                    v-if="project.liveUrl"
-                    :href="project.liveUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :aria-label="`Visit ${project.title} live website`"
-                    :class="PROJECT_LINK_PILL_CLASS"
-                    @click.stop
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-3.5 w-3.5 fill-none stroke-current shrink-0"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
-                    </svg>
-                    <span>LIVE SITE ↗</span>
-                  </a>
-
-                  <a
-                    v-if="project.repoUrl"
-                    :href="project.repoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :aria-label="`View ${project.title} repository on GitHub`"
-                    :class="PROJECT_LINK_PILL_CLASS"
-                    @click.stop
-                  >
-                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current shrink-0" aria-hidden="true">
-                      <path
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
-                      />
-                    </svg>
-                    <span>GITHUB ↗</span>
-                  </a>
-
+              <div class="relative z-10 flex flex-col gap-3 pt-3 border-t border-border-stone dark:border-white/10">
+                <div class="flex flex-wrap gap-2">
                   <span
-                    v-if="!project.liveUrl && !project.repoUrl"
-                    class="inline-flex items-center rounded-full border border-border-stone dark:border-white/15 bg-paper dark:bg-[#18181C] px-3 py-1 font-mono text-mono-sm text-muted"
+                    v-for="tag in project.tags"
+                    :key="tag"
+                    class="rounded-sm bg-[#EAE7DF] dark:bg-[#18181C] px-2.5 py-1 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] dark:border dark:border-white/15"
                   >
-                    PRIVATE / CLIENT
+                    {{ tag }}
                   </span>
                 </div>
 
-                <span
-                  v-if="project.roleBadge"
-                  class="inline-flex items-center rounded-full bg-vermilion-soft px-2.5 py-1 font-mono text-[11px] leading-none text-on-vermilion-soft"
-                >
-                  {{ project.roleBadge }}
-                </span>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a
+                      v-if="project.liveUrl"
+                      :href="project.liveUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :aria-label="`Visit ${project.title} live website`"
+                      :class="PROJECT_LINK_PILL_CLASS"
+                      @click.stop
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        class="h-3.5 w-3.5 fill-none stroke-current shrink-0"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+                      </svg>
+                      <span>LIVE SITE ↗</span>
+                    </a>
+
+                    <a
+                      v-if="project.repoUrl"
+                      :href="project.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :aria-label="`View ${project.title} repository on GitHub`"
+                      :class="PROJECT_LINK_PILL_CLASS"
+                      @click.stop
+                    >
+                      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current shrink-0" aria-hidden="true">
+                        <path
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                        />
+                      </svg>
+                      <span>GITHUB ↗</span>
+                    </a>
+
+                    <span
+                      v-if="!project.liveUrl && !project.repoUrl"
+                      class="inline-flex items-center rounded-full border border-border-stone dark:border-white/15 bg-paper dark:bg-[#18181C] px-3 py-1 font-mono text-mono-sm text-muted"
+                    >
+                      PRIVATE / CLIENT
+                    </span>
+                  </div>
+
+                  <span
+                    v-if="project.roleBadge"
+                    class="inline-flex items-center rounded-full bg-vermilion-soft px-2.5 py-1 font-mono text-[11px] leading-none text-on-vermilion-soft"
+                  >
+                    {{ project.roleBadge }}
+                  </span>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
+        </TransitionGroup>
       </div>
 
       <!-- See All / Show Highlighted Toggle Bar -->

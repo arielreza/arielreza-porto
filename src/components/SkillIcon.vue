@@ -14,6 +14,16 @@ defineProps({
     <path d="M6.2 3h3.6L12 6.8 14.2 3h3.6L12 13.1 6.2 3z" fill="#35495E" />
   </svg>
 
+  <!-- React -->
+  <svg v-else-if="id === 'react'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
+    <circle cx="12" cy="12" r="2.1" fill="#149ECA" />
+    <g fill="none" stroke="#149ECA" stroke-width="1.45">
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+    </g>
+  </svg>
+
   <!-- Vuetify -->
   <svg v-else-if="id === 'vuetify'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
     <path d="M3 4h4.5L12 13.8V21L3 4z" fill="#7BC6FF" />
@@ -43,6 +53,22 @@ defineProps({
     <path d="M3 3l1.6 16.2L12 21.5l7.4-2.3L21 3H3z" fill="#E34F26" />
     <path d="M12 4.6v15.2l5.8-1.8L19 4.6H12z" fill="#EF652A" />
     <path d="M7.3 8h9.4l-.3 2.4H9.6l.2 2.2h6.3l-.5 5-3.6 1-3.6-1-.2-2.6h2.2l.1 1.2 1.5.4 1.5-.4.2-2.1H7.9L7.3 8z" fill="#FFFFFF" />
+  </svg>
+
+  <!-- Flutter -->
+  <svg v-else-if="id === 'flutter'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
+    <path d="M13.8 2.5L4.3 12l2.9 2.9L19.6 2.5h-5.8z" fill="#54C5F8" />
+    <path d="M13.8 11.2L8.7 16.3l2.9 2.9 8-8h-5.8z" fill="#54C5F8" />
+    <path d="M11.6 19.2l2.2 2.3h5.8l-5.1-5.2-2.9 2.9z" fill="#01579B" />
+    <path d="M8.7 16.3l2.9-2.9 2.9 2.9-2.9 2.9-2.9-2.9z" fill="#29B6F6" />
+  </svg>
+
+  <!-- Dart -->
+  <svg v-else-if="id === 'dart'" viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
+    <path d="M3.5 9.5L6.8 6.2v11l-3.3-3.3V9.5z" fill="#00D2B8" />
+    <path d="M6.8 6.2h8.4l5.3 5.3v6.3l-3.3 2.7H9.8L6.8 17.2V6.2z" fill="#0175C2" />
+    <path d="M6.8 6.2h8.4l5.3 5.3h-8.4L6.8 6.2z" fill="#29B6F6" />
+    <path d="M12.1 11.5h8.4v6.3l-3.3 2.7-5.1-9z" fill="#02569B" />
   </svg>
 
   <!-- Figma -->

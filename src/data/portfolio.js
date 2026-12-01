@@ -427,10 +427,13 @@ export const SKILL_CATEGORIES = [
     code: '01',
     items: [
       { id: 'vue', name: 'Vue.js', brandColor: '#42B883', glowColor: 'rgba(66, 184, 131, 0.28)' },
+      { id: 'react', name: 'React', icon: 'react', brandColor: '#61DAFB', glowColor: 'rgba(97, 218, 251, 0.28)' },
       { id: 'vuetify', name: 'Vuetify', brandColor: '#1867C0', glowColor: 'rgba(24, 103, 192, 0.26)' },
       { id: 'tailwind', name: 'Tailwind CSS', brandColor: '#06B6D4', glowColor: 'rgba(6, 182, 212, 0.28)' },
       { id: 'javascript', name: 'JavaScript (ES6+)', brandColor: '#D97706', glowColor: 'rgba(247, 223, 30, 0.34)' },
       { id: 'html-css', name: 'HTML5 / CSS3', brandColor: '#E34F26', glowColor: 'rgba(227, 79, 38, 0.28)' },
+      { id: 'flutter', name: 'Flutter', icon: 'flutter', brandColor: '#02569B', brandColorDark: '#54C5F8', glowColor: 'rgba(2, 86, 155, 0.28)', glowColorDark: 'rgba(84, 197, 248, 0.28)' },
+      { id: 'dart', name: 'Dart', icon: 'dart', brandColor: '#0175C2', brandColorDark: '#40C4FF', glowColor: 'rgba(1, 117, 194, 0.28)', glowColorDark: 'rgba(64, 196, 255, 0.28)' },
       { id: 'figma', name: 'Figma', brandColor: '#F24E1E', glowColor: 'rgba(242, 78, 30, 0.28)' },
     ],
   },

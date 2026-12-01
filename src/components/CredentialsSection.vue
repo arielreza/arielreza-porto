@@ -44,7 +44,7 @@ import SkillIcon from './SkillIcon.vue'
                       {{ category.code }} // {{ category.label }}
                     </span>
                     <span class="font-mono text-mono-sm text-muted tabular-nums">
-                      0{{ category.items.length }}
+                      {{ String(category.items.length).padStart(2, '0') }}
                     </span>
                   </div>
                   <span
