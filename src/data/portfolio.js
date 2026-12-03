@@ -489,7 +489,7 @@ export const CERTIFICATIONS = [
     id: 'revou-dm',
     title: 'Digital Marketing Mini Course',
     issuer: 'RevoU',
-    url: 'https://drive.google.com/file/d/1crMt1pydQHoCw88MRehEPJCtf3cGYK9/view?usp=sharing',
+    url: 'https://drive.google.com/file/d/1crMt_1pydQHoCw88MRehEPJCtf3cGYK9/view?usp=sharing',
   },
 ]
 
