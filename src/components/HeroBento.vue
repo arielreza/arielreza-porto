@@ -113,7 +113,7 @@ function magneticStyle(key) {
 }
 
 function onMagneticMove(key, event) {
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || event.pointerType === 'touch') return
   pendingMagnetic = {
     key,
     clientX: event.clientX,
@@ -370,14 +370,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="work" class="px-4 sm:px-6 scroll-mt-6">
+  <section id="work" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       <!-- Left Main Card (7 Columns — Crisp White Surface with 1px #0D0D0D Border) -->
-      <div class="lg:col-span-7 flex will-change-transform" :style="heroLeftDepthStyle">
-        <article class="w-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 transition-colors duration-300 p-6 sm:p-10 flex flex-col justify-between gap-8">
-        <div class="flex flex-col gap-5">
+      <div class="lg:col-span-7 flex min-w-0 will-change-transform" :style="heroLeftDepthStyle">
+        <article class="w-full min-w-0 rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 transition-colors duration-300 p-5 sm:p-10 flex flex-col justify-between gap-7 sm:gap-8">
+        <div class="flex flex-col gap-4 sm:gap-5 min-w-0">
           <span
-            class="hero-eyebrow-enter font-mono text-mono-sm text-muted tracking-wide"
+            class="hero-eyebrow-enter font-mono text-mono-sm text-muted tracking-wide break-words"
             style="--enter-delay: 0ms"
           >
             [ FULL-STACK DEVELOPER • OPEN-FORMAT DJ • EVENT CURATOR ]
@@ -415,14 +415,14 @@ onBeforeUnmount(() => {
 
         <!-- Action Row -->
         <div class="hero-actions-enter flex flex-col gap-4" style="--enter-delay: 500ms">
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <a
               href="#projects"
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
               :style="magneticStyle('primary')"
-              class="magnetic-cta inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-label text-label-lg text-on-primary whitespace-nowrap hover:bg-jet dark:hover:bg-white dark:hover:text-[#09090B]"
+              class="magnetic-cta inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-label text-label-lg text-on-primary whitespace-nowrap hover:bg-jet dark:hover:bg-white dark:hover:text-[#09090B]"
               @pointermove="onMagneticMove('primary', $event)"
               @pointerleave="resetMagnetic('primary')"
               @click.prevent="scrollToSection('#projects')"
@@ -437,7 +437,7 @@ onBeforeUnmount(() => {
               data-component-type="button"
               data-component-variant="secondary"
               :style="magneticStyle('secondary')"
-              class="magnetic-cta inline-flex items-center justify-center gap-2 rounded-full border border-ink dark:border-white/15 bg-card dark:bg-[#1B1B20] px-6 py-3 font-label text-label-lg text-ink whitespace-nowrap hover:bg-card-subtle dark:hover:bg-[#23232A] dark:hover:border-vermilion/60"
+              class="magnetic-cta inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-ink dark:border-white/15 bg-card dark:bg-[#1B1B20] px-6 py-3 font-label text-label-lg text-ink whitespace-nowrap hover:bg-card-subtle dark:hover:bg-[#23232A] dark:hover:border-vermilion/60"
               @pointermove="onMagneticMove('secondary', $event)"
               @pointerleave="resetMagnetic('secondary')"
               @click="isCvModalOpen = true"
@@ -447,12 +447,12 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-border-stone dark:border-white/12 font-mono text-mono-sm text-muted">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 border-t border-border-stone dark:border-white/12 font-mono text-mono-sm text-muted">
             <a
               :href="LINKS.github"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-ink transition-colors duration-state-change"
+              class="inline-flex min-h-[44px] sm:min-h-[28px] items-center hover:text-ink transition-colors duration-state-change"
             >
               GitHub @arielreza ↗
             </a>
@@ -460,7 +460,7 @@ onBeforeUnmount(() => {
               :href="LINKS.linkedin"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-ink transition-colors duration-state-change"
+              class="inline-flex min-h-[44px] sm:min-h-[28px] items-center hover:text-ink transition-colors duration-state-change"
             >
               LinkedIn ↗
             </a>
@@ -468,7 +468,7 @@ onBeforeUnmount(() => {
               :href="LINKS.soundcloud"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-primary transition-colors duration-state-change"
+              class="inline-flex min-h-[44px] sm:min-h-[28px] items-center hover:text-primary transition-colors duration-state-change"
             >
               SoundCloud ↗
             </a>
@@ -502,7 +502,7 @@ onBeforeUnmount(() => {
                   type="button"
                   role="tab"
                   :aria-selected="activeRole === role.id"
-                  class="rounded-full px-3 py-1 font-mono text-mono-sm whitespace-nowrap transition-colors duration-state-change"
+                  class="inline-flex min-h-[40px] sm:min-h-[32px] items-center rounded-full px-3 py-1.5 sm:py-1 font-mono text-mono-sm whitespace-nowrap transition-colors duration-state-change"
                   :class="
                     activeRole === role.id
                       ? 'bg-primary text-on-primary'
@@ -559,7 +559,7 @@ onBeforeUnmount(() => {
                 type="button"
                 aria-label="Toggle deck audio"
                 :aria-pressed="isDeckPlaying"
-                class="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 font-mono text-mono-sm text-on-primary transition-colors duration-state-change hover:bg-jet-elevated dark:hover:bg-[#1B1B20]"
+                class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 rounded-full bg-primary px-3.5 sm:px-3 py-2 sm:py-1 font-mono text-mono-sm text-on-primary transition-colors duration-state-change hover:bg-jet-elevated dark:hover:bg-[#1B1B20]"
                 @click="toggleDeck"
               >
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -589,7 +589,7 @@ onBeforeUnmount(() => {
                     :href="LINKS.featuredMix"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-block font-mono text-mono-sm text-jet-muted truncate hover:text-vermilion transition-colors duration-state-change"
+                    class="inline-flex min-h-[40px] sm:min-h-0 items-center font-mono text-mono-sm text-jet-muted truncate hover:text-vermilion transition-colors duration-state-change"
                   >
                     SoundCloud • Malang / Jakarta ↗
                   </a>
@@ -660,7 +660,7 @@ onBeforeUnmount(() => {
               type="button"
               role="tab"
               :aria-selected="activeRole === slide.id"
-              class="rounded-full px-3 py-1 font-mono text-mono-sm whitespace-nowrap transition-colors duration-state-change"
+              class="inline-flex min-h-[40px] sm:min-h-[32px] items-center rounded-full px-3 py-1.5 sm:py-1 font-mono text-mono-sm whitespace-nowrap transition-colors duration-state-change"
               :class="
                 activeRole === slide.id
                   ? 'bg-jet text-on-jet dark:bg-primary dark:text-white'
@@ -695,11 +695,11 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Prev / Next Arrows -->
-            <div class="inline-flex items-center gap-1">
+            <div class="inline-flex items-center gap-1.5 sm:gap-1">
               <button
                 type="button"
                 aria-label="Previous persona stats"
-                class="h-7 w-7 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
+                class="h-11 w-11 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
                 @click="stepStatsSlide(-1)"
               >
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -709,7 +709,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 aria-label="Next persona stats"
-                class="h-7 w-7 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
+                class="h-11 w-11 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
                 @click="stepStatsSlide(1)"
               >
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -745,7 +745,7 @@ onBeforeUnmount(() => {
               <div
                 v-for="metric in slide.metrics"
                 :key="metric.id"
-                class="p-6 sm:p-7 flex flex-col justify-between gap-2 bg-white dark:bg-[#131316] transition-colors duration-state-change hover:bg-paper/60 dark:hover:bg-[#19191E]"
+                class="p-5 sm:p-7 flex flex-col justify-between gap-2 bg-white dark:bg-[#131316] transition-colors duration-state-change hover:bg-paper/60 dark:hover:bg-[#19191E]"
               >
                 <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-ink tabular-nums">
                   {{ displayCounts[metric.id] }}<span class="text-vermilion">{{ metric.suffix }}</span>

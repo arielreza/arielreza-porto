@@ -81,7 +81,7 @@ function albumTiltStyle(album) {
 }
 
 function onAlbumPointerMove(album, event) {
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || event.pointerType === 'touch') return
   pendingAlbumTilt = {
     album,
     clientX: event.clientX,
@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="b-side" class="w-full bg-jet dark:bg-[#0E0E11] text-on-jet py-20 px-4 sm:px-6 border-y border-ink dark:border-white/12 scroll-mt-6">
+  <section id="b-side" class="w-full bg-jet dark:bg-[#0E0E11] text-on-jet py-14 sm:py-20 px-4 sm:px-6 border-y border-ink dark:border-white/12 scroll-mt-20 sm:scroll-mt-24">
     <div class="max-w-6xl mx-auto flex flex-col gap-10">
       <div class="flex flex-col gap-5">
         <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -185,9 +185,9 @@ onBeforeUnmount(() => {
         <!-- Left Board: Favorite Albums Rotation & Sets -->
         <div
           v-reveal="90"
-          class="lg:col-span-6 rounded-md border border-jet-border dark:border-white/12 bg-jet-elevated dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-6 flex flex-col gap-5"
+          class="lg:col-span-6 min-w-0 rounded-md border border-jet-border dark:border-white/12 bg-jet-elevated dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-4 sm:p-6 flex flex-col gap-5"
         >
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="rounded-sm bg-vermilion px-2.5 py-0.5 font-mono text-mono-sm text-on-vermilion">
               ON ROTATION // FAVORITE ALBUMS
             </span>
@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- 2x2 Large Square Vinyl Sleeve Grid -->
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
             <div
               v-for="(album, idx) in favoriteAlbums"
               :key="album.id"
@@ -315,15 +315,15 @@ onBeforeUnmount(() => {
         <!-- Right Board: Culture & GitHub Activity -->
         <div
           v-reveal="180"
-          class="lg:col-span-6 rounded-md border border-jet-border dark:border-white/12 bg-jet-elevated dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-6 flex flex-col gap-5"
+          class="lg:col-span-6 min-w-0 rounded-md border border-jet-border dark:border-white/12 bg-jet-elevated dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-4 sm:p-6 flex flex-col gap-5"
         >
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-mono text-mono-sm text-on-jet">CULTURE &amp; GITHUB ACTIVITY</span>
             <a
               :href="LINKS.github"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-mono text-mono-sm text-jet-muted hover:text-vermilion transition-colors duration-state-change"
+              class="inline-flex min-h-[44px] sm:min-h-0 items-center font-mono text-mono-sm text-jet-muted hover:text-vermilion transition-colors duration-state-change"
             >
               @ARIELREZA ↗
             </a>
@@ -359,17 +359,17 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- GitHub Contribution Grid (Signal Red-Orange #E63900 & Warm Stone — 80 reactive blocks) -->
-          <div class="rounded-sm border border-jet-border dark:border-white/12 bg-jet dark:bg-[#0B0B0D] p-4 flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
+          <div class="rounded-sm border border-jet-border dark:border-white/12 bg-jet dark:bg-[#0B0B0D] p-3.5 sm:p-4 flex flex-col gap-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <a
                 :href="LINKS.github"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-mono-sm text-on-jet hover:text-vermilion transition-colors duration-state-change"
+                class="inline-flex min-h-[44px] sm:min-h-0 items-center font-mono text-mono-sm text-on-jet hover:text-vermilion transition-colors duration-state-change break-all sm:break-normal"
               >
                 github.com/arielreza ↗
               </a>
-              <div class="flex items-center gap-1.5 font-mono text-mono-sm text-jet-muted">
+              <div class="flex items-center gap-1.5 font-mono text-mono-sm text-jet-muted shrink-0">
                 <span>Less</span>
                 <span class="h-2.5 w-2.5 rounded-sm bg-jet-elevated border border-jet-border" />
                 <span class="h-2.5 w-2.5 rounded-sm bg-ink-stone" />
@@ -380,7 +380,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div
-              class="relative grid gap-1.5"
+              class="relative grid gap-1 sm:gap-1.5"
               style="grid-template-columns: repeat(16, minmax(0, 1fr))"
               role="grid"
               aria-label="GitHub contribution heatmap"
@@ -389,7 +389,7 @@ onBeforeUnmount(() => {
                 v-for="block in heatmapBlocks"
                 :key="block.id"
                 type="button"
-                class="h-3.5 w-full rounded-sm transition-transform duration-state-change hover:scale-125 focus-visible:scale-125 focus-visible:outline focus-visible:outline-1 focus-visible:outline-vermilion"
+                class="h-3 sm:h-3.5 w-full rounded-sm transition-transform duration-state-change hover:scale-125 focus-visible:scale-125 focus-visible:outline focus-visible:outline-1 focus-visible:outline-vermilion"
                 :class="levelClasses[block.colorIndex]"
                 :aria-label="blockLabel(block)"
                 :title="blockLabel(block)"
@@ -400,7 +400,7 @@ onBeforeUnmount(() => {
               />
             </div>
 
-            <div class="flex items-center justify-between font-mono text-mono-sm text-jet-muted pt-1 border-t border-jet-border">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-mono-sm text-jet-muted pt-1 border-t border-jet-border">
               <span class="tabular-nums">{{ heatmapStatusText }}</span>
               <span class="text-vermilion">COMMITS</span>
             </div>
@@ -429,9 +429,14 @@ onBeforeUnmount(() => {
     opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.group:hover .vinyl-disc-spin,
 .group:focus-visible .vinyl-disc-spin {
   animation: spinVinyl 8s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .vinyl-disc-spin {
+    animation: spinVinyl 8s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

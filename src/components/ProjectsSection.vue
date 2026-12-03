@@ -16,7 +16,7 @@ const totalProjectsCount = 1 + PROJECTS.length
 const highlightedProjectsCount = 1 + highlightedProjects.length
 
 const PROJECT_LINK_PILL_CLASS =
-  'inline-flex items-center gap-1.5 rounded-full border border-ink dark:border-white/15 bg-paper dark:bg-[#18181C] px-3 py-1 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]'
+  'inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-full border border-ink dark:border-white/15 bg-paper dark:bg-[#18181C] px-3.5 sm:px-3 py-2 sm:py-1 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]'
 
 const cardEffects = reactive({})
 let tiltRafId = null
@@ -99,7 +99,7 @@ function spotlightStyle(key, isDark = false) {
 }
 
 function onCardPointerMove(key, event) {
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || event.pointerType === 'touch') return
   pendingTilt = {
     key,
     clientX: event.clientX,
@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="projects" class="px-4 sm:px-6 scroll-mt-6">
+  <section id="projects" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24">
     <div class="max-w-6xl mx-auto flex flex-col gap-8">
       <div class="flex flex-col gap-2">
         <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
         <div v-reveal="90" class="md:col-span-2 lg:col-span-6">
           <article
             :style="cardTransformStyle('featured')"
-            class="project-tilt-card relative overflow-hidden rounded-md border border-ink dark:border-white/12 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] hover:border-primary dark:hover:border-vermilion/60 bg-jet dark:bg-[#131316] p-6 sm:p-8 text-on-jet grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            class="project-tilt-card relative overflow-hidden rounded-md border border-ink dark:border-white/12 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] hover:border-primary dark:hover:border-vermilion/60 bg-jet dark:bg-[#131316] p-5 sm:p-8 text-on-jet grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center min-w-0"
             @pointermove="onCardPointerMove('featured', $event)"
             @pointerleave="onCardPointerLeave('featured')"
           >
@@ -222,7 +222,7 @@ onBeforeUnmount(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   :aria-label="`View ${FEATURED_PROJECT.title} repository on GitHub`"
-                  class="inline-flex items-center gap-2 rounded-full border border-jet-border dark:border-white/15 bg-jet-elevated dark:bg-[#1B1B20] px-4 py-1.5 font-mono text-mono-sm text-on-jet transition-colors duration-state-change hover:border-vermilion hover:bg-vermilion hover:text-on-vermilion dark:hover:text-white"
+                  class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-2 rounded-full border border-jet-border dark:border-white/15 bg-jet-elevated dark:bg-[#1B1B20] px-4 py-2 sm:py-1.5 font-mono text-mono-sm text-on-jet transition-colors duration-state-change hover:border-vermilion hover:bg-vermilion hover:text-on-vermilion dark:hover:text-white"
                   @click.stop
                 >
                   <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current shrink-0" aria-hidden="true">
@@ -258,7 +258,7 @@ onBeforeUnmount(() => {
           v-reveal="140"
           tag="div"
           name="project-grid"
-          class="md:col-span-2 lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch relative"
+          class="md:col-span-2 lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 items-stretch relative overflow-x-clip"
           @before-leave="onBeforeLeave"
         >
           <div
@@ -267,11 +267,11 @@ onBeforeUnmount(() => {
             :style="{
               '--stagger-index': Math.max(0, Math.min(index - highlightedProjects.length, 6)),
             }"
-            :class="['project-grid-item', ...cardSpanClass(index, visibleProjects.length)]"
+            :class="['project-grid-item min-w-0', ...cardSpanClass(index, visibleProjects.length)]"
           >
             <article
               :style="cardTransformStyle(project.id)"
-              class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-6 flex flex-col justify-between gap-5 hover:border-primary dark:hover:border-vermilion/60"
+              class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 hover:border-primary dark:hover:border-vermilion/60 min-w-0"
               @pointermove="onCardPointerMove(project.id, $event)"
               @pointerleave="onCardPointerLeave(project.id)"
             >
@@ -378,7 +378,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- See All / Show Highlighted Toggle Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4 pt-1">
         <span class="font-mono text-mono-sm text-muted tabular-nums uppercase">
           SHOWING {{ formatTwoDigit(showAll ? totalProjectsCount : highlightedProjectsCount) }} OF {{ totalProjectsCount }} PROJECTS
         </span>
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
           type="button"
           :aria-expanded="showAll"
           aria-controls="projects-grid"
-          class="inline-flex items-center gap-2 rounded-full border border-ink dark:border-white/15 bg-card dark:bg-[#18181C] px-6 py-2.5 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]"
+          class="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-ink dark:border-white/15 bg-card dark:bg-[#18181C] px-6 py-3 sm:py-2.5 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-primary hover:bg-primary hover:text-[#FFFFFF] dark:hover:border-primary dark:hover:bg-primary dark:hover:text-[#FFFFFF]"
           @click="toggleShowAll"
         >
           <span>{{ showAll ? 'Show Highlighted' : `See All (${totalProjectsCount})` }}</span>
@@ -415,8 +415,10 @@ onBeforeUnmount(() => {
     box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-tilt-card:hover {
-  box-shadow: 0 14px 32px -16px rgba(13, 13, 13, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  .project-tilt-card:hover {
+    box-shadow: 0 14px 32px -16px rgba(13, 13, 13, 0.28);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

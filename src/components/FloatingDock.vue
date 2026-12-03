@@ -88,14 +88,14 @@ onBeforeUnmount(() => {
 <template>
   <nav
     aria-label="Floating bottom dock"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full border border-jet-border dark:border-white/15 bg-jet/90 dark:bg-[#18181C]/90 backdrop-blur-xl p-1.5 shadow-xl max-w-[calc(100vw-2rem)] overflow-x-auto"
+    class="dock-safe-bottom fixed left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5 sm:gap-1 rounded-full border border-jet-border dark:border-white/15 bg-jet/90 dark:bg-[#18181C]/90 backdrop-blur-xl p-1 sm:p-1.5 shadow-xl max-w-[calc(100vw-0.75rem)] sm:max-w-[calc(100vw-2rem)] overflow-x-auto no-scrollbar"
   >
     <a
       v-for="section in DOCK_SECTIONS"
       :key="section.id"
       :href="`#${section.id}`"
       :aria-current="activeSection === section.id ? 'location' : undefined"
-      class="inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-2 font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
+      class="inline-flex min-h-[44px] items-center justify-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-4 py-2 font-label text-[10.5px] sm:text-label-md whitespace-nowrap transition-colors duration-state-change shrink-0"
       :class="
         activeSection === section.id
           ? 'bg-jet-elevated dark:bg-[#26262D] text-on-jet dark:text-[#F5F3EE]'
@@ -104,8 +104,8 @@ onBeforeUnmount(() => {
       @click.prevent="navigateTo(section.id)"
     >
       <span
-        class="h-1.5 w-1.5 rounded-full bg-vermilion transition-all duration-state-change"
-        :class="activeSection === section.id ? 'opacity-100 scale-100' : 'opacity-0 scale-0 w-0 -mr-1.5'"
+        class="h-1.5 w-1.5 rounded-full bg-vermilion transition-all duration-state-change shrink-0"
+        :class="activeSection === section.id ? 'opacity-100 scale-100' : 'opacity-0 scale-0 w-0 -mr-1 sm:-mr-1.5'"
         aria-hidden="true"
       />
       <span>{{ section.label }}</span>

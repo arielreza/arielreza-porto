@@ -20,7 +20,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative isolate min-h-screen flex flex-col pb-28">
+  <div class="relative isolate min-h-screen flex flex-col pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:pb-36">
     <!-- Subtle Dark-Mode Atmospheric Depth Layer -->
     <div
       aria-hidden="true"
@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
     <TopHeader />
 
-    <main class="flex-1 flex flex-col gap-20 pt-8">
+    <main class="flex-1 flex flex-col gap-14 sm:gap-20 pt-5 sm:pt-8">
       <HeroBento />
       <ExperienceSection />
       <ProjectsSection />

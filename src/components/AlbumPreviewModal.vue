@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="album-modal-title"
-          class="album-modal-panel w-full max-w-4xl rounded-md border border-jet dark:border-white/15 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] shadow-2xl overflow-hidden flex flex-col"
+          class="album-modal-panel w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-md border border-jet dark:border-white/15 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] shadow-2xl flex flex-col"
         >
           <!-- Header Bar -->
           <div class="bg-paper dark:bg-[#0E0E11] border-b border-jet dark:border-white/12 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
               ref="closeBtnRef"
               type="button"
               aria-label="Close album preview"
-              class="inline-flex items-center gap-1 rounded-full border border-jet dark:border-white/15 bg-jet dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-on-jet dark:text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-primary hover:border-primary dark:hover:bg-vermilion dark:hover:border-vermilion dark:hover:text-white"
+              class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 rounded-full border border-jet dark:border-white/15 bg-jet dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-on-jet dark:text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-primary hover:border-primary dark:hover:bg-vermilion dark:hover:border-vermilion dark:hover:text-white"
               @click="closeModal"
             >
               <span>Close [ESC]</span>
@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
                   <button
                     type="button"
                     :aria-pressed="isAutoSpinning"
-                    class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-mono-sm transition-colors duration-state-change"
+                    class="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-mono-sm transition-colors duration-state-change"
                     :class="
                       isAutoSpinning
                         ? 'border-vermilion bg-vermilion text-on-vermilion'
@@ -321,7 +321,7 @@ onBeforeUnmount(() => {
 
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 rounded-full border border-jet-border bg-jet-elevated px-3 py-1 font-mono text-mono-sm text-jet-muted transition-colors duration-state-change hover:border-on-jet hover:text-on-jet"
+                    class="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1 rounded-full border border-jet-border bg-jet-elevated px-3 py-1 font-mono text-mono-sm text-jet-muted transition-colors duration-state-change hover:border-on-jet hover:text-on-jet"
                     @click="flipSleeve"
                   >
                     FLIP SLEEVE
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 
                 <button
                   type="button"
-                  class="font-mono text-mono-sm text-jet-muted hover:text-vermilion transition-colors duration-state-change"
+                  class="inline-flex min-h-[44px] sm:min-h-0 items-center font-mono text-mono-sm text-jet-muted hover:text-vermilion transition-colors duration-state-change"
                   @click="resetAngle"
                 >
                   RESET

@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cv-modal-title"
-          class="cv-modal-panel w-full max-w-5xl rounded-md border border-jet dark:border-white/15 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] shadow-2xl overflow-hidden flex flex-col"
+          class="cv-modal-panel w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-md border border-jet dark:border-white/15 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] shadow-2xl flex flex-col"
         >
           <!-- Header Bar -->
           <div class="bg-paper dark:bg-[#0E0E11] border-b border-jet dark:border-white/12 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
                 :href="pdfUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 rounded-full border border-ink dark:border-white/15 bg-white dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-card-subtle dark:hover:bg-[#23232A] dark:hover:border-vermilion/60"
+                class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 rounded-full border border-ink dark:border-white/15 bg-white dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-card-subtle dark:hover:bg-[#23232A] dark:hover:border-vermilion/60"
               >
                 <span>Open in New Tab ↗</span>
               </a>
@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
               <a
                 :href="pdfUrl"
                 :download="downloadName"
-                class="inline-flex items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 font-mono text-mono-sm text-on-primary whitespace-nowrap transition-colors duration-state-change hover:bg-vermilion"
+                class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 font-mono text-mono-sm text-on-primary whitespace-nowrap transition-colors duration-state-change hover:bg-vermilion"
               >
                 <span>Download PDF ↓</span>
               </a>
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
                 ref="closeBtnRef"
                 type="button"
                 aria-label="Close resume preview"
-                class="inline-flex items-center gap-1 rounded-full border border-jet dark:border-white/15 bg-jet dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-on-jet dark:text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-primary hover:border-primary dark:hover:bg-vermilion dark:hover:border-vermilion dark:hover:text-white"
+                class="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 rounded-full border border-jet dark:border-white/15 bg-jet dark:bg-[#1B1B20] px-3.5 py-1.5 font-mono text-mono-sm text-on-jet dark:text-ink whitespace-nowrap transition-colors duration-state-change hover:bg-primary hover:border-primary dark:hover:bg-vermilion dark:hover:border-vermilion dark:hover:text-white"
                 @click="closeModal"
               >
                 <span>Close [ESC]</span>

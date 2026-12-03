@@ -204,7 +204,7 @@ function onPointerMove(event) {
     dragYaw.value = dragStartYaw + deltaX * 0.9
   }
 
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || event.pointerType === 'touch') return
   pendingPointer = { clientX: event.clientX, clientY: event.clientY }
   if (!hoverRafId) {
     hoverRafId = window.requestAnimationFrame(flushPointerTilt)
@@ -218,7 +218,8 @@ function onPointerUp(event) {
   }
 }
 
-function onPointerEnter() {
+function onPointerEnter(event) {
+  if (event.pointerType === 'touch') return
   isHovered.value = true
 }
 
@@ -239,7 +240,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="rounded-sm border border-jet-border dark:border-white/12 bg-jet dark:bg-[#0B0B0D] p-4 flex flex-col justify-between gap-3">
     <!-- Top Badges + 360 Spin Toggle -->
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="rounded-sm bg-primary px-2 py-0.5 font-mono text-mono-sm text-on-primary">
           MAN UTD
@@ -250,7 +251,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         :aria-pressed="isAutoSpinning"
-        class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] leading-4 transition-colors duration-state-change"
+        class="inline-flex min-h-[44px] sm:min-h-[26px] items-center gap-1 rounded-full border px-3 sm:px-2 py-2 sm:py-0.5 font-mono text-[11px] leading-4 transition-colors duration-state-change"
         :class="
           isAutoSpinning
             ? 'border-vermilion bg-vermilion text-on-vermilion'

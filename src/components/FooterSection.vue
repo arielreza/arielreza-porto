@@ -3,7 +3,7 @@ import { onBeforeUnmount, ref } from 'vue'
 import { LINKS, SOCIAL_TILES } from '@/data/portfolio'
 
 const PRIMARY_CTA_CLASS =
-  'inline-flex items-center justify-center gap-2.5 rounded-full border border-primary bg-primary px-7 py-4 font-display text-title-md text-[#FFFFFF] transition-all duration-state-change hover:bg-jet hover:text-[#FFFFFF] hover:border-jet dark:bg-primary dark:text-[#FFFFFF] dark:border-primary dark:hover:bg-[#E63900] dark:hover:border-[#E63900] dark:hover:text-[#FFFFFF] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
+  'inline-flex min-h-[48px] w-full sm:w-auto max-w-full min-w-0 items-center justify-center gap-2.5 rounded-full border border-primary bg-primary px-5 sm:px-7 py-3.5 sm:py-4 font-display text-[14px] sm:text-title-md text-center text-[#FFFFFF] whitespace-normal break-words transition-all duration-state-change hover:bg-jet hover:text-[#FFFFFF] hover:border-jet dark:bg-primary dark:text-[#FFFFFF] dark:border-primary dark:hover:bg-[#E63900] dark:hover:border-[#E63900] dark:hover:text-[#FFFFFF] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
 
 const isCopied = ref(false)
 let copyResetTimer = null
@@ -44,9 +44,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer id="contact" class="px-4 sm:px-6 pt-20 scroll-mt-6">
+  <footer id="contact" class="px-4 sm:px-6 pt-12 sm:pt-20 scroll-mt-20 sm:scroll-mt-24">
     <div v-reveal="60" class="max-w-6xl mx-auto">
-      <div class="rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-6 sm:p-10 flex flex-col gap-8 swiss-card-lift">
+      <div class="rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-5 sm:p-10 flex flex-col gap-7 sm:gap-8 swiss-card-lift min-w-0">
         <div class="flex flex-col gap-4">
           <h2 class="font-display text-display-xl-mobile md:text-display-xl text-ink uppercase tracking-tight text-balance">
             GOT AN IDEA TO BUILD OR A ROOM THAT NEEDS A SET?
@@ -60,8 +60,8 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Primary & Secondary Reach-Out CTAs -->
-        <div class="flex flex-col gap-3">
-          <div class="flex flex-wrap items-center gap-3.5">
+        <div class="flex flex-col gap-3 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 min-w-0">
             <a
               :href="LINKS.whatsapp"
               target="_blank"
@@ -86,14 +86,14 @@ onBeforeUnmount(() => {
               :href="`mailto:${LINKS.email}`"
               :class="PRIMARY_CTA_CLASS"
             >
-              <span>Email — {{ LINKS.email }} ↗</span>
+              <span class="min-w-0 break-all sm:break-normal">Email — {{ LINKS.email }} ↗</span>
             </a>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-full border border-border-stone dark:border-white/15 bg-[#F5F3EE] dark:bg-[#18181C] px-3.5 py-1.5 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-ink dark:hover:border-vermilion/60 hover:bg-card-subtle dark:hover:bg-[#23232A]"
+              class="inline-flex min-h-[46px] sm:min-h-[34px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-full border border-border-stone dark:border-white/15 bg-[#F5F3EE] dark:bg-[#18181C] px-4 py-2 sm:py-1.5 font-mono text-mono-sm text-[#0D0D0D] dark:text-[#F5F3EE] transition-colors duration-state-change hover:border-ink dark:hover:border-vermilion/60 hover:bg-card-subtle dark:hover:bg-[#23232A]"
               @click="copyPhoneNumber"
             >
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -217,17 +217,17 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Sub-Footer: Direct Info + Active Collectives & Ventures -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-border-stone dark:border-white/15 font-mono text-mono-sm text-[#4A4740] dark:text-[#C4C0B6]">
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-border-stone dark:border-white/15 font-mono text-mono-sm text-[#4A4740] dark:text-[#C4C0B6] min-w-0">
+          <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 sm:gap-y-2 min-w-0">
             <a
               :href="`mailto:${LINKS.email}`"
-              class="text-[#0D0D0D] dark:text-[#F5F3EE] hover:text-primary transition-colors duration-state-change"
+              class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] hover:text-primary transition-colors duration-state-change break-all sm:break-normal"
             >
               {{ LINKS.email }}
             </a>
             <a
               :href="LINKS.phoneHref"
-              class="text-[#4A4740] dark:text-[#C4C0B6] hover:text-[#0D0D0D] dark:hover:text-[#F5F3EE] transition-colors duration-state-change tabular-nums"
+              class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#4A4740] dark:text-[#C4C0B6] hover:text-[#0D0D0D] dark:hover:text-[#F5F3EE] transition-colors duration-state-change tabular-nums"
             >
               {{ LINKS.phone }}
             </a>
@@ -235,17 +235,17 @@ onBeforeUnmount(() => {
               :href="LINKS.instagram"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[#4A4740] dark:text-[#C4C0B6] hover:text-[#0D0D0D] dark:hover:text-[#F5F3EE] transition-colors duration-state-change"
+              class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#4A4740] dark:text-[#C4C0B6] hover:text-[#0D0D0D] dark:hover:text-[#F5F3EE] transition-colors duration-state-change"
             >
               IG @arielreza
             </a>
-            <span>
+            <span class="inline-flex flex-wrap items-center gap-x-1">
               Collectives &amp; Ventures (
               <a
                 :href="LINKS.instagramDazed"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
+                class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
               >
                 @get__dazed
               </a>
@@ -254,7 +254,7 @@ onBeforeUnmount(() => {
                 :href="LINKS.instagramNyaris"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
+                class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
               >
                 @nyaris.popup
               </a>

@@ -4,7 +4,7 @@ import SkillIcon from './SkillIcon.vue'
 </script>
 
 <template>
-  <section id="credentials" class="px-4 sm:px-6 scroll-mt-6">
+  <section id="credentials" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24">
     <div class="max-w-6xl mx-auto flex flex-col gap-8">
       <!-- Section Header -->
       <div class="flex flex-col gap-2">
@@ -22,7 +22,7 @@ import SkillIcon from './SkillIcon.vue'
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <!-- Categorized Icon-Powered Skills & Tech Stack Matrix -->
         <div v-reveal="40" class="lg:col-span-12">
-          <article class="rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-6 sm:p-7 flex flex-col gap-6 swiss-card-lift">
+          <article class="rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-5 sm:p-7 flex flex-col gap-6 swiss-card-lift min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-mono-sm text-primary uppercase">
                 TECH STACK &amp; TOOLKIT
@@ -84,8 +84,8 @@ import SkillIcon from './SkillIcon.vue'
         </div>
 
         <!-- Education -->
-        <div v-reveal="90" class="lg:col-span-5 flex">
-          <article class="w-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-6 flex flex-col justify-between gap-4 swiss-card-lift">
+        <div v-reveal="90" class="lg:col-span-5 flex min-w-0">
+          <article class="w-full min-w-0 rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-5 sm:p-6 flex flex-col justify-between gap-4 swiss-card-lift">
             <span class="font-mono text-mono-sm text-muted uppercase">EDUCATION</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
               <div class="rounded-sm border border-border-stone dark:border-white/15 bg-paper dark:bg-[#18181C] p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change hover:border-ink dark:hover:border-vermilion/60">
@@ -109,8 +109,8 @@ import SkillIcon from './SkillIcon.vue'
         </div>
 
         <!-- Verified Certifications -->
-        <div v-reveal="190" class="lg:col-span-7 flex">
-          <article class="w-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-6 flex flex-col justify-between gap-4 swiss-card-lift">
+        <div v-reveal="190" class="lg:col-span-7 flex min-w-0">
+          <article class="w-full min-w-0 rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] dark:hover:border-vermilion/60 p-5 sm:p-6 flex flex-col justify-between gap-4 swiss-card-lift">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-mono-sm text-primary uppercase">
                 VERIFIED CERTIFICATIONS
@@ -166,8 +166,10 @@ import SkillIcon from './SkillIcon.vue'
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.skill-pill:hover {
-  transform: translateY(-2px) rotate(-0.5deg);
+@media (hover: hover) and (pointer: fine) {
+  .skill-pill:hover {
+    transform: translateY(-2px) rotate(-0.5deg);
+  }
 }
 
 .skill-icon-wrap {
@@ -176,9 +178,11 @@ import SkillIcon from './SkillIcon.vue'
     filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.skill-pill:hover .skill-icon-wrap {
-  transform: scale(1.12);
-  filter: drop-shadow(0 0 7px var(--brand-glow, rgba(230, 57, 0, 0.25)));
+@media (hover: hover) and (pointer: fine) {
+  .skill-pill:hover .skill-icon-wrap {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 7px var(--brand-glow, rgba(230, 57, 0, 0.25)));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

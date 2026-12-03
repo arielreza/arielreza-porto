@@ -28,7 +28,7 @@ function badgeClasses(variant) {
 </script>
 
 <template>
-  <section id="experience" class="px-4 sm:px-6 scroll-mt-6">
+  <section id="experience" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24">
     <div class="max-w-6xl mx-auto flex flex-col gap-8">
       <div class="flex flex-col gap-2">
         <div v-reveal class="flex flex-col gap-2">
@@ -56,36 +56,36 @@ function badgeClasses(variant) {
               type="button"
               :aria-expanded="isOpen(item.id)"
               :aria-controls="`exp-panel-${item.id}`"
-              class="w-full p-6 flex flex-wrap items-center justify-between gap-4 text-left"
+              class="w-full min-h-[44px] p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-left"
               @click="toggleRow(item.id)"
             >
-              <div class="flex items-center gap-4 min-w-0">
+              <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
                 <span
-                  class="font-mono text-headline-md tabular-nums shrink-0"
+                  class="font-mono text-headline-md tabular-nums shrink-0 leading-none pt-0.5 sm:pt-0"
                   :class="isOpen(item.id) ? 'text-primary' : 'text-ink'"
                 >
                   {{ item.index }}
                 </span>
-                <div class="min-w-0">
-                  <h3 class="font-display text-title-lg text-ink">
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-display text-title-md sm:text-title-lg text-ink break-words">
                     {{ item.title }}
                     <template v-if="item.handle">
                       (<a
                         :href="item.handle.href"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
+                        class="underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change break-all sm:break-normal"
                         @click.stop
                       >{{ item.handle.label }}</a>)<template v-if="item.titleSuffix">{{ item.titleSuffix }}</template>
                     </template>
                   </h3>
-                  <p class="font-mono text-mono-sm text-ink-stone mt-0.5">
+                  <p class="font-mono text-mono-sm text-ink-stone mt-0.5 break-words">
                     {{ item.meta }}
                   </p>
                 </div>
               </div>
 
-              <div class="flex items-center gap-3 shrink-0">
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0 pt-1 sm:pt-0">
                 <span
                   class="rounded-full px-3 py-1 font-mono text-mono-sm"
                   :class="badgeClasses(item.badgeVariant)"
@@ -108,7 +108,7 @@ function badgeClasses(variant) {
               :data-open="isOpen(item.id)"
             >
               <div>
-                <div class="px-6 pb-6 pt-3 border-t border-border-stone dark:border-white/10">
+                <div class="px-4 pb-5 pt-3 sm:px-6 sm:pb-6 border-t border-border-stone dark:border-white/10">
                   <p class="font-body text-body-md text-muted text-pretty">
                     <template v-for="(part, idx) in item.summaryParts" :key="idx">
                       <strong v-if="part.strong" class="text-ink">{{ part.text }}</strong>
