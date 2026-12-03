@@ -125,6 +125,22 @@ export function resumeLenis() {
   lenisInstance?.start()
 }
 
+export function jumpScrollBy(deltaY) {
+  if (typeof window === 'undefined' || !Number.isFinite(deltaY) || Math.abs(deltaY) < 0.5) return
+  const nextY = Math.max(0, (window.scrollY || 0) + deltaY)
+
+  if (lenisInstance) {
+    lenisInstance.resize()
+    lenisInstance.scrollTo(nextY, {
+      immediate: true,
+      force: true,
+    })
+  } else {
+    window.scrollTo(0, nextY)
+    updateNativeScrollMetrics()
+  }
+}
+
 export function scrollToSection(target, options = {}) {
   if (typeof window === 'undefined') return
 

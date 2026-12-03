@@ -239,27 +239,22 @@ onBeforeUnmount(() => {
             >
               IG @arielreza
             </a>
-            <span class="inline-flex flex-wrap items-center gap-x-1">
-              Collectives &amp; Ventures (
-              <a
-                :href="LINKS.instagramDazed"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
-              >
-                @get__dazed
-              </a>
-              &amp;
-              <a
-                :href="LINKS.instagramNyaris"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-[46px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change"
-              >
-                @nyaris.popup
-              </a>
-              )
-            </span>
+            <div class="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-1.5 gap-y-0.5">
+              <span>Collectives &amp; Ventures</span>
+              <span class="inline-flex flex-wrap items-center">
+                (<a
+                  :href="LINKS.instagramDazed"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change whitespace-nowrap"
+                >@get__dazed</a><span class="mx-1">&amp;</span><a
+                  :href="LINKS.instagramNyaris"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] sm:min-h-0 items-center text-[#0D0D0D] dark:text-[#F5F3EE] underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change whitespace-nowrap"
+                >@nyaris.popup</a>)
+              </span>
+            </div>
           </div>
           <span class="text-[#0D0D0D] dark:text-[#F5F3EE]">© 2026 ARIELREZA // ZA</span>
         </div>

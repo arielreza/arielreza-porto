@@ -293,9 +293,9 @@ onBeforeUnmount(() => {
             :href="LINKS.soundcloud"
             target="_blank"
             rel="noopener noreferrer"
-            class="group rounded-sm border border-jet-border dark:border-white/12 bg-jet dark:bg-[#0B0B0D] p-4 flex items-center justify-between gap-4 transition-colors duration-state-change hover:border-vermilion dark:hover:border-vermilion/60"
+            class="group rounded-sm border border-jet-border dark:border-white/12 bg-jet dark:bg-[#0B0B0D] p-4 flex items-start sm:items-center justify-between gap-3 sm:gap-4 transition-colors duration-state-change hover:border-vermilion dark:hover:border-vermilion/60"
           >
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
               <span class="h-10 w-10 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center transition-colors duration-state-change group-hover:bg-vermilion group-hover:text-on-vermilion">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">album</span>
               </span>
@@ -303,12 +303,12 @@ onBeforeUnmount(() => {
                 <p class="font-display text-title-md text-on-jet truncate">
                   ZA — SoundCloud
                 </p>
-                <p class="font-mono text-mono-sm text-jet-muted truncate">
+                <p class="font-mono text-[11px] sm:text-mono-sm text-jet-muted leading-snug break-words mt-0.5">
                   Open Format • R&amp;B, Hip-Hop, EDM, House &amp; Baile Funk
                 </p>
               </div>
             </div>
-            <span class="font-mono text-mono-sm text-vermilion shrink-0">MIX ↗</span>
+            <span class="font-mono text-mono-sm text-vermilion shrink-0 pt-0.5 sm:pt-0">MIX ↗</span>
           </a>
         </div>
 

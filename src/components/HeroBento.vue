@@ -225,7 +225,11 @@ function onStatsPointerDown(event) {
   statsStartX = event.clientX
   statsStartY = event.clientY
   statsDragOffsetPx.value = 0
-  event.currentTarget.setPointerCapture?.(event.pointerId)
+  try {
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  } catch {
+    // Ignore pointer capture errors on synthetic or cancelled pointers
+  }
 }
 
 function onStatsPointerMove(event) {
@@ -234,8 +238,22 @@ function onStatsPointerMove(event) {
   const dy = event.clientY - statsStartY
 
   if (!statsAxisLocked) {
-    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return
-    statsAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return
+    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      statsAxisLocked = 'x'
+    } else if (Math.abs(dy) >= 10) {
+      statsAxisLocked = 'y'
+      isDraggingStats.value = false
+      statsDragOffsetPx.value = 0
+      try {
+        event.currentTarget.releasePointerCapture?.(event.pointerId)
+      } catch {
+        // Ignore if pointer capture is inactive
+      }
+      return
+    } else {
+      return
+    }
   }
 
   if (statsAxisLocked !== 'x') return
@@ -246,16 +264,38 @@ function onStatsPointerMove(event) {
   statsDragOffsetPx.value = atFirst || atLast ? dx * 0.25 : dx
 }
 
+function onStatsPointerCancel(event) {
+  if (!isDraggingStats.value) return
+  isDraggingStats.value = false
+  statsDragOffsetPx.value = 0
+  statsAxisLocked = null
+  try {
+    event.currentTarget.releasePointerCapture?.(event.pointerId)
+  } catch {
+    // Ignore if pointer capture is inactive
+  }
+}
+
 function onStatsPointerUp(event) {
   if (!isDraggingStats.value) return
+  const rawDx = event.clientX - statsStartX
+  const rawDy = event.clientY - statsStartY
   const dx = statsDragOffsetPx.value
+  const wasHorizontalLock = statsAxisLocked === 'x'
   const stageWidth = statsViewportRef.value?.clientWidth || 600
-  const threshold = Math.min(64, stageWidth * 0.12)
+  const threshold = Math.max(36, Math.min(64, stageWidth * 0.14))
 
   isDraggingStats.value = false
   statsDragOffsetPx.value = 0
   statsAxisLocked = null
-  event.currentTarget.releasePointerCapture?.(event.pointerId)
+  try {
+    event.currentTarget.releasePointerCapture?.(event.pointerId)
+  } catch {
+    // Ignore if pointer capture is inactive
+  }
+
+  if (!wasHorizontalLock) return
+  if (Math.abs(rawDx) <= 36 || Math.abs(rawDx) <= Math.abs(rawDy) * 1.4) return
 
   if (dx < -threshold && activeStatsIndex.value < HERO_PERSONA_STATS.length - 1) {
     activeRole.value = HERO_PERSONA_STATS[activeStatsIndex.value + 1].id
@@ -732,7 +772,7 @@ onBeforeUnmount(() => {
           @pointerdown="onStatsPointerDown"
           @pointermove="onStatsPointerMove"
           @pointerup="onStatsPointerUp"
-          @pointercancel="onStatsPointerUp"
+          @pointercancel="onStatsPointerCancel"
         >
           <div
             class="flex w-full will-change-transform"

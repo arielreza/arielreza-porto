@@ -1,6 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
-import { scrollToSection } from '@/composables/useLenis'
+import { computed, nextTick, onBeforeUnmount, reactive, ref } from 'vue'
+import { jumpScrollBy } from '@/composables/useLenis'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { useTheme } from '@/composables/useTheme'
 import { FEATURED_PROJECT, PROJECTS } from '@/data/portfolio'
@@ -11,6 +11,7 @@ const { isDark } = useTheme()
 
 const showAll = ref(false)
 const projectsTrackRef = ref(null)
+const toggleBarRef = ref(null)
 const activeMobileIndex = ref(1)
 const highlightedProjects = PROJECTS.filter((project) => project.highlighted)
 const visibleProjects = computed(() => (showAll.value ? PROJECTS : highlightedProjects))
@@ -42,17 +43,27 @@ function getTrackElement() {
   return target?.$el || target || null
 }
 
-function toggleShowAll() {
+async function toggleShowAll() {
   const next = !showAll.value
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
   const trackEl = getTrackElement()
+  const beforeTop = toggleBarRef.value?.getBoundingClientRect().top ?? null
+
   if (next) {
     activeMobileIndex.value = 1
   } else if (trackEl) {
     trackEl.scrollLeft = 0
   }
+
   showAll.value = next
-  if (!next) {
-    scrollToSection('#projects')
+  await nextTick()
+
+  if (beforeTop !== null && toggleBarRef.value) {
+    const afterTop = toggleBarRef.value.getBoundingClientRect().top
+    const delta = afterTop - beforeTop
+    if ((isMobile || !next) && Math.abs(delta) > 1) {
+      jumpScrollBy(delta)
+    }
   }
 }
 
@@ -176,7 +187,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="projects" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24">
+  <section id="projects" class="px-4 sm:px-6 scroll-mt-20 sm:scroll-mt-24 [overflow-anchor:none]">
     <div class="max-w-6xl mx-auto flex flex-col gap-8">
       <div class="flex flex-col gap-2">
         <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -289,9 +300,9 @@ onBeforeUnmount(() => {
           name="project-grid"
           :class="[
             showAll
-              ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-6 md:gap-5 md:overflow-x-clip no-scrollbar'
+              ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-6 md:gap-5 md:overflow-x-clip no-scrollbar'
               : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 overflow-x-clip',
-            'md:col-span-2 lg:col-span-6 items-stretch relative min-w-0',
+            'md:col-span-2 lg:col-span-6 items-stretch relative min-w-0 [overflow-anchor:none]',
           ]"
           @scroll.passive="onMobileTrackScroll"
           @before-leave="onBeforeLeave"
@@ -310,7 +321,7 @@ onBeforeUnmount(() => {
           >
             <article
               :style="cardTransformStyle(project.id)"
-              class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 hover:border-primary dark:hover:border-vermilion/60 min-w-0"
+              class="project-tilt-card relative overflow-hidden h-full rounded-md border border-ink dark:border-white/12 bg-white dark:bg-[#131316] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] p-5 pb-6 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 hover:border-primary dark:hover:border-vermilion/60 min-w-0"
               @pointermove="onCardPointerMove(project.id, $event)"
               @pointerleave="onCardPointerLeave(project.id)"
             >
@@ -428,7 +439,10 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- See All / Show Highlighted Toggle Bar -->
-      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4 pt-1">
+      <div
+        ref="toggleBarRef"
+        class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4 pt-1 [overflow-anchor:none]"
+      >
         <span class="font-mono text-mono-sm text-muted tabular-nums uppercase">
           SHOWING {{ formatTwoDigit(showAll ? totalProjectsCount : highlightedProjectsCount) }} OF {{ totalProjectsCount }} PROJECTS
         </span>
