@@ -10,6 +10,8 @@ const { prefersReducedMotion } = useReducedMotion()
 const { isDark } = useTheme()
 
 const showAll = ref(false)
+const projectsTrackRef = ref(null)
+const activeMobileIndex = ref(1)
 const highlightedProjects = PROJECTS.filter((project) => project.highlighted)
 const visibleProjects = computed(() => (showAll.value ? PROJECTS : highlightedProjects))
 const totalProjectsCount = 1 + PROJECTS.length
@@ -35,16 +37,42 @@ function ensureCardState(key) {
   return cardEffects[key]
 }
 
+function getTrackElement() {
+  const target = projectsTrackRef.value
+  return target?.$el || target || null
+}
+
 function toggleShowAll() {
   const next = !showAll.value
+  const trackEl = getTrackElement()
+  if (next) {
+    activeMobileIndex.value = 1
+  } else if (trackEl) {
+    trackEl.scrollLeft = 0
+  }
   showAll.value = next
   if (!next) {
     scrollToSection('#projects')
   }
 }
 
+function onMobileTrackScroll(event) {
+  if (!showAll.value) return
+  const el = event.currentTarget
+  if (!el || window.innerWidth >= 768) return
+  const firstChild = el.firstElementChild
+  const step = firstChild ? firstChild.offsetWidth + 16 : el.clientWidth * 0.85
+  if (step <= 0) return
+  const index = Math.min(
+    visibleProjects.value.length,
+    Math.max(1, Math.round(el.scrollLeft / step) + 1),
+  )
+  activeMobileIndex.value = index
+}
+
 function onBeforeLeave(el) {
   if (prefersReducedMotion.value) return
+  if (window.innerWidth < 768) return
   el.style.left = `${el.offsetLeft}px`
   el.style.top = `${el.offsetTop}px`
   el.style.width = `${el.offsetWidth}px`
@@ -255,10 +283,17 @@ onBeforeUnmount(() => {
 
         <!-- Highlighted / Expanded Project Cards with Smooth Staggered TransitionGroup -->
         <TransitionGroup
+          ref="projectsTrackRef"
           v-reveal="140"
           tag="div"
           name="project-grid"
-          class="md:col-span-2 lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 items-stretch relative overflow-x-clip"
+          :class="[
+            showAll
+              ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-6 md:gap-5 md:overflow-x-clip no-scrollbar'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 overflow-x-clip',
+            'md:col-span-2 lg:col-span-6 items-stretch relative min-w-0',
+          ]"
+          @scroll.passive="onMobileTrackScroll"
           @before-leave="onBeforeLeave"
         >
           <div
@@ -267,7 +302,11 @@ onBeforeUnmount(() => {
             :style="{
               '--stagger-index': Math.max(0, Math.min(index - highlightedProjects.length, 6)),
             }"
-            :class="['project-grid-item min-w-0', ...cardSpanClass(index, visibleProjects.length)]"
+            :class="[
+              'project-grid-item min-w-0',
+              showAll ? 'w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start' : '',
+              ...cardSpanClass(index, visibleProjects.length),
+            ]"
           >
             <article
               :style="cardTransformStyle(project.id)"
@@ -375,6 +414,17 @@ onBeforeUnmount(() => {
             </article>
           </div>
         </TransitionGroup>
+
+        <!-- Mobile Swipe Counter When Expanded -->
+        <div
+          v-if="showAll"
+          class="md:hidden flex items-center justify-between gap-2 font-mono text-[11px] text-muted uppercase pt-0.5"
+        >
+          <span>SWIPE PROJECTS HORIZONTALLY →</span>
+          <span class="tabular-nums text-ink">
+            {{ formatTwoDigit(activeMobileIndex) }} / {{ formatTwoDigit(visibleProjects.length) }}
+          </span>
+        </div>
       </div>
 
       <!-- See All / Show Highlighted Toggle Bar -->

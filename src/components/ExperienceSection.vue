@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { EXPERIENCES } from '@/data/portfolio'
 
 const openIds = ref(
-  new Set(EXPERIENCES.filter((item) => item.defaultOpen).map((item) => item.id)),
+  new Set(EXPERIENCES.length > 0 ? [EXPERIENCES[0].id] : []),
 )
 
 function isOpen(id) {
@@ -74,7 +74,7 @@ function badgeClasses(variant) {
                         :href="item.handle.href"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change break-all sm:break-normal"
+                        class="underline decoration-vermilion/60 underline-offset-4 hover:text-primary transition-colors duration-state-change whitespace-nowrap"
                         @click.stop
                       >{{ item.handle.label }}</a>)<template v-if="item.titleSuffix">{{ item.titleSuffix }}</template>
                     </template>
@@ -85,7 +85,7 @@ function badgeClasses(variant) {
                 </div>
               </div>
 
-              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0 pt-1 sm:pt-0">
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0 pt-1 sm:pt-0 pr-0.5 sm:pr-0">
                 <span
                   class="rounded-full px-3 py-1 font-mono text-mono-sm"
                   :class="badgeClasses(item.badgeVariant)"
@@ -93,11 +93,15 @@ function badgeClasses(variant) {
                   {{ item.badge }}
                 </span>
                 <span
-                  class="material-symbols-outlined text-title-lg text-ink transition-transform duration-state-change"
-                  :class="{ 'rotate-180': isOpen(item.id) }"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-full shrink-0 text-ink"
                   aria-hidden="true"
                 >
-                  expand_more
+                  <span
+                    class="material-symbols-outlined text-title-lg transition-transform duration-state-change"
+                    :class="{ 'rotate-180': isOpen(item.id) }"
+                  >
+                    expand_more
+                  </span>
                 </span>
               </div>
             </button>

@@ -31,6 +31,16 @@ let previousBodyOverflow = ''
 
 const isOpen = computed(() => Boolean(props.album))
 
+const normalizedRotY = computed(() => ((rotY.value % 360) + 360) % 360)
+
+const isBackFacing = computed(
+  () => normalizedRotY.value > 90 && normalizedRotY.value < 270,
+)
+
+const vinylOrbitStyle = computed(() => ({
+  transform: `translate3d(0, -50%, ${isBackFacing.value ? '14px' : '-14px'})`,
+}))
+
 const sleeveTransformStyle = computed(() => {
   if (prefersReducedMotion.value) {
     const snappedY = Math.round(rotY.value / 180) * 180
@@ -231,7 +241,7 @@ onBeforeUnmount(() => {
 
               <!-- 3D Drag Surface -->
               <div
-                class="relative h-64 sm:h-72 flex items-center justify-center select-none touch-pan-y"
+                class="relative min-h-[19rem] sm:min-h-[21rem] py-6 px-2 flex items-center justify-center select-none touch-pan-y"
                 :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
                 @pointerdown="onPointerDown"
                 @pointermove="onPointerMove"
@@ -239,33 +249,38 @@ onBeforeUnmount(() => {
                 @pointercancel="onPointerUp"
               >
                 <div
-                  class="album-3d relative w-56 sm:w-64 h-44 sm:h-48 flex items-center"
+                  class="album-3d relative w-64 sm:w-72 h-56 sm:h-60 flex items-center"
                   :class="{ 'album-smooth': !isDragging && !isAutoSpinning }"
                   :style="sleeveTransformStyle"
                 >
-                  <!-- Vinyl LP Record Peeking Out to the Right -->
+                  <!-- Vinyl LP Record Peeking Out Behind Active Sleeve Face -->
                   <div
-                    class="vinyl-lp absolute right-0 top-1/2 -translate-y-1/2 h-40 w-40 sm:h-44 sm:w-44 rounded-full border border-jet-border bg-jet-elevated shadow-2xl flex items-center justify-center pointer-events-none"
-                    :class="{ 'vinyl-spin': isAutoSpinning && !prefersReducedMotion }"
+                    class="vinyl-lp-orbit absolute right-0 top-1/2 h-48 w-48 sm:h-52 sm:w-52 pointer-events-none"
+                    :style="vinylOrbitStyle"
                   >
-                    <!-- Concentric Grooves -->
-                    <span class="absolute inset-2 rounded-full border border-jet-border/70" />
-                    <span class="absolute inset-4 rounded-full border border-jet-border/50" />
-                    <span class="absolute inset-7 rounded-full border border-jet-border/60" />
-                    <span class="absolute inset-10 rounded-full border border-jet-border/50" />
-                    <!-- Center Label -->
-                    <span class="relative h-14 w-14 rounded-full bg-primary border border-jet flex items-center justify-center">
-                      <span class="font-mono text-mono-sm font-semibold text-on-primary">
-                        {{ album.initials }}
+                    <div
+                      class="relative h-full w-full rounded-full border border-jet-border bg-jet-elevated shadow-2xl flex items-center justify-center"
+                      :class="{ 'vinyl-spin': isAutoSpinning && !prefersReducedMotion }"
+                    >
+                      <!-- Concentric Grooves -->
+                      <span class="absolute inset-2 rounded-full border border-jet-border/70" />
+                      <span class="absolute inset-4 rounded-full border border-jet-border/50" />
+                      <span class="absolute inset-7 rounded-full border border-jet-border/60" />
+                      <span class="absolute inset-10 rounded-full border border-jet-border/50" />
+                      <!-- Center Label -->
+                      <span class="relative h-14 w-14 rounded-full bg-primary border border-jet flex items-center justify-center">
+                        <span class="font-mono text-mono-sm font-semibold text-on-primary">
+                          {{ album.initials }}
+                        </span>
+                        <span class="absolute h-3 w-3 rounded-full bg-jet border border-jet-border" />
                       </span>
-                      <span class="absolute h-3 w-3 rounded-full bg-jet border border-jet-border" />
-                    </span>
+                    </div>
                   </div>
 
                   <!-- 3D Album Sleeve Box -->
-                  <div class="sleeve-box relative z-10 h-44 w-44 sm:h-48 sm:w-48">
+                  <div class="sleeve-box relative z-10 h-52 w-52 sm:h-56 sm:w-56">
                     <!-- Front Cover -->
-                    <div class="sleeve-face absolute inset-0 rounded-sm border border-jet-border bg-jet-elevated overflow-hidden shadow-2xl">
+                    <div class="sleeve-face sleeve-front absolute inset-0 rounded-sm border border-jet-border bg-jet-elevated overflow-hidden shadow-2xl">
                       <SwissImage
                         :src="album.image"
                         :alt="`${album.title} — ${album.subtitle}`"
@@ -284,17 +299,17 @@ onBeforeUnmount(() => {
                     </div>
 
                     <!-- Back Cover (180deg) -->
-                    <div class="sleeve-face sleeve-back absolute inset-0 rounded-sm border border-jet-border bg-jet-elevated p-4 flex flex-col justify-between shadow-2xl">
-                      <div class="flex items-center justify-between border-b border-jet-border pb-2">
-                        <span class="font-mono text-[11px] text-vermilion">SIDE B // LINER NOTE</span>
-                        <span class="font-mono text-[11px] text-jet-muted tabular-nums">{{ album.year }}</span>
+                    <div class="sleeve-face sleeve-back absolute inset-0 rounded-sm border border-jet-border bg-jet-elevated p-4 sm:p-5 overflow-hidden flex flex-col justify-between gap-2 shadow-2xl">
+                      <div class="flex items-center justify-between gap-2 border-b border-jet-border pb-2 shrink-0">
+                        <span class="font-mono text-[10px] sm:text-[11px] text-vermilion truncate">SIDE B // LINER NOTE</span>
+                        <span class="font-mono text-[10px] sm:text-[11px] text-jet-muted tabular-nums shrink-0">{{ album.year }}</span>
                       </div>
-                      <p class="font-body text-body-sm text-on-jet-elevated text-pretty leading-relaxed">
+                      <p class="font-body text-xs sm:text-body-sm text-on-jet-elevated text-pretty leading-relaxed overflow-y-auto break-words">
                         “{{ album.note }}”
                       </p>
-                      <div class="flex items-center justify-between border-t border-jet-border pt-2 font-mono text-[11px] text-jet-muted">
-                        <span>ARIELREZA CRATE</span>
-                        <span class="text-on-jet">{{ album.initials }}</span>
+                      <div class="flex items-center justify-between gap-2 border-t border-jet-border pt-2 font-mono text-[10px] sm:text-[11px] text-jet-muted shrink-0">
+                        <span class="truncate">ARIELREZA CRATE</span>
+                        <span class="text-on-jet shrink-0">{{ album.initials }}</span>
                       </div>
                     </div>
                   </div>
@@ -398,8 +413,8 @@ onBeforeUnmount(() => {
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vinyl-lp {
-  transform: translate3d(0, -50%, -8px);
+.vinyl-lp-orbit {
+  transform-style: preserve-3d;
 }
 
 .sleeve-face {
@@ -407,8 +422,12 @@ onBeforeUnmount(() => {
   -webkit-backface-visibility: hidden;
 }
 
+.sleeve-front {
+  transform: translateZ(2px);
+}
+
 .sleeve-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(2px);
 }
 
 .album-modal-enter-active,

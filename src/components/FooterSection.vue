@@ -120,8 +120,8 @@ onBeforeUnmount(() => {
               :href="tile.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="social-tile group relative overflow-hidden bg-[#F5F3EE] dark:bg-[#18181C] text-[#0D0D0D] dark:text-[#F5F3EE] p-4 sm:p-5 flex flex-col justify-between gap-5 transition-all duration-300 motion-reduce:transition-none"
-              :class="{ 'col-span-2 sm:col-span-2 lg:col-span-1': index === SOCIAL_TILES.length - 1 }"
+              class="social-tile group relative overflow-hidden bg-[#F5F3EE] dark:bg-[#18181C] text-[#0D0D0D] dark:text-[#F5F3EE] p-3.5 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 min-w-0 transition-all duration-300 motion-reduce:transition-none"
+              :class="{ 'col-span-2 sm:col-span-2 lg:col-span-1': SOCIAL_TILES.length % 2 === 1 && index === SOCIAL_TILES.length - 1 }"
             >
               <!-- Smooth Brand Fill Layer -->
               <span
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
                 <p class="social-tile-title font-display text-title-md text-[#0D0D0D] dark:text-[#F5F3EE] group-hover:text-white dark:group-hover:text-white transition-colors duration-300">
                   {{ tile.name }}
                 </p>
-                <p class="social-tile-handle font-mono text-mono-sm text-[#4A4740] dark:text-[#C4C0B6] truncate mt-0.5 group-hover:text-white dark:group-hover:text-white transition-colors duration-300">
+                <p class="social-tile-handle font-mono text-[11px] sm:text-mono-sm leading-snug text-[#4A4740] dark:text-[#C4C0B6] break-words mt-0.5 group-hover:text-white dark:group-hover:text-white transition-colors duration-300">
                   {{ tile.handle }}
                 </p>
               </div>

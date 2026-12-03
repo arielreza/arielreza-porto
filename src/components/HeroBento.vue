@@ -523,16 +523,16 @@ onBeforeUnmount(() => {
                 :fallback-label="HERO_MEDIA.portrait.fallbackLabel"
                 img-class="w-full h-64 lg:h-full object-cover grayscale contrast-125 transition-transform duration-card-hover hover:scale-[1.02]"
               />
-              <div class="absolute inset-x-0 bottom-0 bg-jet/90 dark:bg-[#0B0B0D]/90 border-t border-jet-border dark:border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+              <div class="absolute inset-x-0 bottom-0 bg-jet/90 dark:bg-[#0B0B0D]/90 border-t border-jet-border dark:border-white/10 px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <Transition name="role-caption" mode="out-in">
                   <span
                     :key="currentRole.id"
-                    class="font-mono text-mono-sm text-on-jet truncate"
+                    class="font-mono text-[11px] sm:text-mono-sm leading-snug text-on-jet min-w-0 break-words"
                   >
                     {{ currentRole.caption }}
                   </span>
                 </Transition>
-                <span class="font-mono text-mono-sm text-jet-muted tabular-nums shrink-0">AGE 21</span>
+                <span class="font-mono text-[11px] sm:text-mono-sm text-jet-muted tabular-nums shrink-0">AGE 21</span>
               </div>
             </div>
           </article>
@@ -569,8 +569,8 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
-            <div class="flex items-center gap-4">
-              <div class="relative h-16 w-16 shrink-0 rounded-full border border-jet-border dark:border-white/15 bg-jet-elevated dark:bg-[#1B1B20] p-1 overflow-hidden">
+            <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
+              <div class="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-full border border-jet-border dark:border-white/15 bg-jet-elevated dark:bg-[#1B1B20] p-1 overflow-hidden">
                 <SwissImage
                   :src="HERO_MEDIA.deckCover.src"
                   :alt="HERO_MEDIA.deckCover.alt"
@@ -580,16 +580,16 @@ onBeforeUnmount(() => {
                 />
                 <span class="absolute inset-0 m-auto h-3 w-3 rounded-full bg-jet border border-jet-border" />
               </div>
-              <div class="min-w-0 flex-1">
-                <p class="font-display text-title-md text-on-jet truncate">
+              <div class="min-w-0 flex-1 flex flex-col gap-1">
+                <p class="font-display text-title-md text-on-jet leading-snug line-clamp-2 sm:line-clamp-none break-words">
                   Ngalam Adem Mix Ini Kanyab — Open Format Set
                 </p>
-                <div class="flex items-center gap-2 mt-0.5">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <a
                     :href="LINKS.featuredMix"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[40px] sm:min-h-0 items-center font-mono text-mono-sm text-jet-muted truncate hover:text-vermilion transition-colors duration-state-change"
+                    class="inline-flex min-h-[36px] sm:min-h-0 items-center font-mono text-[11px] sm:text-mono-sm leading-snug text-jet-muted break-words hover:text-vermilion transition-colors duration-state-change"
                   >
                     SoundCloud • Malang / Jakarta ↗
                   </a>
@@ -648,9 +648,9 @@ onBeforeUnmount(() => {
         style="--enter-delay: 550ms"
       >
         <!-- Stats Bar Header: Synced Persona Tabs + Arrows + Dots -->
-        <div class="bg-paper dark:bg-[#0E0E11] border-b border-ink dark:border-white/12 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-paper dark:bg-[#0E0E11] border-b border-ink dark:border-white/12 px-3.5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div
-            class="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-ink dark:border-white/15 bg-white dark:bg-[#1B1B20] p-1"
+            class="grid grid-cols-2 sm:inline-flex items-center gap-1 rounded-full border border-ink dark:border-white/15 bg-white dark:bg-[#1B1B20] p-1 w-full sm:w-auto"
             role="tablist"
             aria-label="Persona telemetry stats"
           >
@@ -660,7 +660,7 @@ onBeforeUnmount(() => {
               type="button"
               role="tab"
               :aria-selected="activeRole === slide.id"
-              class="inline-flex min-h-[40px] sm:min-h-[32px] items-center rounded-full px-3 py-1.5 sm:py-1 font-mono text-mono-sm whitespace-nowrap transition-colors duration-state-change"
+              class="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-full px-2 sm:px-3 py-1.5 sm:py-1 font-mono text-[10px] sm:text-mono-sm whitespace-nowrap transition-colors duration-state-change"
               :class="
                 activeRole === slide.id
                   ? 'bg-jet text-on-jet dark:bg-primary dark:text-white'
@@ -672,50 +672,52 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div class="flex items-center gap-3">
-            <span class="hidden sm:inline font-mono text-[11px] text-muted">
+          <div class="flex items-center justify-between sm:justify-end gap-3">
+            <span class="font-mono text-[10.5px] sm:text-[11px] text-muted">
               SWIPE / DRAG
             </span>
 
-            <!-- Pagination Dots -->
-            <div class="flex items-center gap-1.5" aria-hidden="true">
-              <button
-                v-for="slide in HERO_PERSONA_STATS"
-                :key="`dot-${slide.id}`"
-                type="button"
-                tabindex="-1"
-                class="h-1.5 rounded-full transition-all duration-state-change"
-                :class="
-                  activeRole === slide.id
-                    ? 'w-5 bg-vermilion'
-                    : 'w-1.5 bg-border-stone dark:bg-white/20 hover:bg-muted'
-                "
-                @click="setRole(slide.id)"
-              />
-            </div>
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <!-- Pagination Dots -->
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <button
+                  v-for="slide in HERO_PERSONA_STATS"
+                  :key="`dot-${slide.id}`"
+                  type="button"
+                  tabindex="-1"
+                  class="h-1.5 rounded-full transition-all duration-state-change"
+                  :class="
+                    activeRole === slide.id
+                      ? 'w-5 bg-vermilion'
+                      : 'w-1.5 bg-border-stone dark:bg-white/20 hover:bg-muted'
+                  "
+                  @click="setRole(slide.id)"
+                />
+              </div>
 
-            <!-- Prev / Next Arrows -->
-            <div class="inline-flex items-center gap-1.5 sm:gap-1">
-              <button
-                type="button"
-                aria-label="Previous persona stats"
-                class="h-11 w-11 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
-                @click="stepStatsSlide(-1)"
-              >
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">
-                  chevron_left
-                </span>
-              </button>
-              <button
-                type="button"
-                aria-label="Next persona stats"
-                class="h-11 w-11 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
-                @click="stepStatsSlide(1)"
-              >
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">
-                  chevron_right
-                </span>
-              </button>
+              <!-- Prev / Next Arrows -->
+              <div class="inline-flex items-center gap-1.5 sm:gap-1">
+                <button
+                  type="button"
+                  aria-label="Previous persona stats"
+                  class="h-10 w-10 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
+                  @click="stepStatsSlide(-1)"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">
+                    chevron_left
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next persona stats"
+                  class="h-10 w-10 sm:h-8 sm:w-8 rounded-full border border-border-stone dark:border-white/15 bg-white dark:bg-[#1B1B20] text-ink flex items-center justify-center transition-colors duration-state-change hover:border-ink hover:bg-jet hover:text-on-jet dark:hover:bg-vermilion dark:hover:text-white dark:hover:border-vermilion"
+                  @click="stepStatsSlide(1)"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">
+                    chevron_right
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -740,21 +742,22 @@ onBeforeUnmount(() => {
             <div
               v-for="slide in HERO_PERSONA_STATS"
               :key="slide.id"
-              class="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink/15 dark:divide-white/12"
+              class="w-full shrink-0 grid grid-cols-2 md:grid-cols-3 gap-px bg-ink/15 dark:bg-white/12"
             >
               <div
-                v-for="metric in slide.metrics"
+                v-for="(metric, metricIdx) in slide.metrics"
                 :key="metric.id"
-                class="p-5 sm:p-7 flex flex-col justify-between gap-2 bg-white dark:bg-[#131316] transition-colors duration-state-change hover:bg-paper/60 dark:hover:bg-[#19191E]"
+                class="p-4 sm:p-6 md:p-7 flex flex-col justify-between gap-1.5 sm:gap-2 bg-white dark:bg-[#131316] transition-colors duration-state-change hover:bg-paper/60 dark:hover:bg-[#19191E] min-w-0"
+                :class="{ 'col-span-2 md:col-span-1': slide.metrics.length % 2 === 1 && metricIdx === slide.metrics.length - 1 }"
               >
-                <p class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-ink tabular-nums">
+                <p class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink tabular-nums">
                   {{ displayCounts[metric.id] }}<span class="text-vermilion">{{ metric.suffix }}</span>
                 </p>
-                <div class="flex flex-col gap-1">
-                  <p class="font-mono text-mono-sm font-semibold text-ink tracking-wide uppercase">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <p class="font-mono text-[11px] sm:text-mono-sm font-semibold text-ink tracking-wide uppercase break-words">
                     {{ metric.label }}
                   </p>
-                  <p class="font-body text-body-sm text-muted text-pretty">
+                  <p class="font-body text-body-sm text-muted text-pretty break-words">
                     {{ metric.subcaption }}
                   </p>
                 </div>
