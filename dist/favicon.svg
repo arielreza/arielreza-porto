@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Swiss Neo-Editorial Dark Monogram Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#0D0D0D" stroke="#2E2E2E" stroke-width="2" />
+  <!-- Top editorial vermilion dot & hairline -->
+  <rect x="11" y="10" width="24" height="3" rx="1.5" fill="#2E2E2E" />
+  <circle cx="49" cy="11.5" r="3.5" fill="#E63900" />
+  <!-- Geometric Z -->
+  <path
+    d="M11 20H30V25.2L17.4 40.8H30V46H11V40.8L23.6 25.2H11V20Z"
+    fill="#F5F3EE"
+  />
+  <!-- Geometric A -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M41.3 20H46.7L54 46H48.2L46.7 40H41.3L39.8 46H34L41.3 20ZM42.3 35.2H45.7L44 27.6L42.3 35.2Z"
+    fill="#F5F3EE"
+  />
+  <!-- Vermilion Swiss Baseline -->
+  <rect x="11" y="51" width="42" height="3.5" rx="1.75" fill="#E63900" />
+</svg>
